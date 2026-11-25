@@ -169,10 +169,6 @@ def EvaluateDifficultyOf(current: DifficultyHitObject, with_slider_travel_distan
 
     flow_difficulty = DiffUtils.Pow(flow_difficulty, FLOW_DIFFICULTY_EXPONENT)
 
-    a = flow_difficulty * DiffUtils.Smootherstep(
-        curr_distance, 0, NORMALISED_RADIUS
-    )
-
     # Spacing below one radius is always flowed, so it earns less.
     return flow_difficulty * DiffUtils.Smootherstep(
         curr_distance, 0, NORMALISED_RADIUS

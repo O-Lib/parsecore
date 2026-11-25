@@ -178,7 +178,6 @@ def _perfect_score(pattern: str, gap: float = 150.0, od: float = 7.0, mods=None)
     score = ScoreInfo(
         Accuracy=1.0,
         MaxCombo=attributes.MaxCombo,
-        RulesetID=decoded.BeatmapInfo.RulesetID,
         Statistics={HitResult.Great: notes},
         Mods=mods,
         BeatmapInfo=decoded.BeatmapInfo,
@@ -205,7 +204,6 @@ def test_missing_everything_is_worth_nothing():
     score = ScoreInfo(
         Accuracy=0.0,
         MaxCombo=0,
-        RulesetID=1,
         Statistics={HitResult.Miss: 20},
         Mods=[],
         BeatmapInfo=decoded.BeatmapInfo,

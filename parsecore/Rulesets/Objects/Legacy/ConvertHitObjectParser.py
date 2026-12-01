@@ -510,7 +510,7 @@ class ConvertHitObjectParser:
         """
         last_object = ConvertHitCircle()
         last_object.Position = position
-        last_object.NewCombo = self.first_object or isinstance(last_object, ConvertSpinner) or new_combo
+        last_object.NewCombo = self.first_object or isinstance(self.last_object, ConvertSpinner) or new_combo
         last_object.ComboOffset = combo_offset if new_combo else 0
         self.last_object = last_object
         return last_object
@@ -547,7 +547,7 @@ class ConvertHitObjectParser:
 
         last_object = ConvertSlider()
         last_object.Position = position
-        last_object.NewCombo = self.first_object or isinstance(last_object, ConvertSpinner) or new_combo
+        last_object.NewCombo = self.first_object or isinstance(self.last_object, ConvertSpinner) or new_combo
         last_object.ComboOffset = combo_offset if new_combo else 0
         last_object.Path = path
         last_object.NodeSamples = node_samples

@@ -180,6 +180,7 @@ class OsuPerformanceCalculator(PerformanceCalculator):
         if (
             self._using_classic_slider_accuracy
             and not self._using_score_v2
+            and score.LegacyTotalScore is not None
             and score.LegacyTotalScore > 0
         ):
             # An osu!stable score records a total but not where the combo

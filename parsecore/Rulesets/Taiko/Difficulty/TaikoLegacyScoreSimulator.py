@@ -213,6 +213,7 @@ class TaikoLegacyScoreSimulator(ILegacyScoreSimulator):
             drum_roll = hit_object
             min_hit_delay = self._slider_taiko_min_hit_delay(drum_roll)
 
+            next_hittable_start_time: float | None = None
             if next_hit_object is not None:
                 next_hittable_start_time = (
                         next_hit_object.StartTime - self._slider_taiko_min_hit_delay(next_hit_object)
@@ -220,19 +221,19 @@ class TaikoLegacyScoreSimulator(ILegacyScoreSimulator):
                         else next_hit_object.StartTime
                 )
 
-                endpoint_hittable = (
-                        next_hittable_start_time is None
-                        or next_hittable_start_time - (drum_roll.EndTime + int(min_hit_delay)) > int(min_hit_delay)
-                )
+            endpoint_hittable = (
+                    next_hittable_start_time is None
+                    or next_hittable_start_time - (drum_roll.EndTime + int(min_hit_delay)) > int(min_hit_delay)
+            )
 
-                hittable_end_time = drum_roll.EndTime + int(min_hit_delay) if endpoint_hittable else drum_roll.EndTime
+            hittable_end_time = drum_roll.EndTime + int(min_hit_delay) if endpoint_hittable else drum_roll.EndTime
 
-                while drum_roll.StartTime < hittable_end_time:
-                    drum_roll_tick = DrumRollTick(drum_roll)
-                    drum_roll_tick.IsStrong = drum_roll.IsStrong
-                    self._simulate_hit(drum_roll_tick, None, attributes)
+            while drum_roll.StartTime < hittable_end_time:
+                drum_roll_tick = DrumRollTick(drum_roll)
+                drum_roll_tick.IsStrong = drum_roll.IsStrong
+                self._simulate_hit(drum_roll_tick, None, attributes)
 
-                    drum_roll.StartTime += min_hit_delay
+                drum_roll.StartTime += min_hit_delay
             return
 
         elif isinstance(hit_object, StrongNestedHitObject):

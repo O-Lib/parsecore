@@ -68,8 +68,8 @@ class CatchBeatmapProcessor(BeatmapProcessor):
 
         for hit_object in self.Beatmap.HitObjects:
             if isinstance(hit_object, IHasComboInformation):
-                if not (
-                    isinstance(hit_object, BananaShower)
+                if (
+                    not isinstance(hit_object, BananaShower)
                     and (last_object is None or isinstance(last_object, BananaShower))
                 ):
                     hit_object.NewCombo = True

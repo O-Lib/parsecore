@@ -80,8 +80,8 @@ class LegacyControlPointInfo(ControlPointInfo):
     def Clear(self) -> None:
         """Remove every control point."""
         super().Clear()
-        self.DifficultyPoints.clear()
-        self.SamplePoints.clear()
+        self.difficultyPoints.clear()
+        self.samplePoints.clear()
 
     def GroupItemAdded(self, control_point: ControlPoint) -> None:
         """Handle internal list updates when a control point is added to a group.
@@ -129,6 +129,7 @@ class LegacySampleControlPoint(SampleControlPoint):
     
     def __init__(self) -> None:
         """Create a legacy sample control point with default attributes."""
+        super().__init__()
         self.CustomSampleBank = 0
 
     def ApplyTo(self, hit_sample_info: HitSampleInfo) -> HitSampleInfo:

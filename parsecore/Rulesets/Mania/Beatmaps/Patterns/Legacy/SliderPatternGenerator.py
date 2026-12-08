@@ -89,7 +89,12 @@ class SliderPatternGenerator(LegacyPatternGenerator):
         self.SpanCount = SpanCount(hit_object) if isinstance(hit_object, IHasRepeats) else 1
         self.StartTime = int(round(hit_object.StartTime))
 
-        distance = hit_object.Path.ExpectedDistance if isinstance(hit_object, IHasPath) else 0.0
+        distance = (
+            hit_object.Path.ExpectedDistance
+            if isinstance(hit_object, IHasPath)
+            and hit_object.Path.ExpectedDistance is not None
+            else 0.0
+        )
 
         # This matches what osu!stable worked out.
         self.EndTime = int(

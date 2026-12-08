@@ -474,7 +474,9 @@ class OsuPerformanceCalculator(PerformanceCalculator):
         if not any(isinstance(m, OsuModFlashlight) for m in mods):
             return 0.0
 
-        assert attributes.FlashlightDifficulty is not None
+        if attributes.FlashlightDifficulty is None:
+            raise ValueError("FlashlightDifficulty is required when Flashlight mod is active.")
+
         flashlight_value = Flashlight.DifficultyToPerformance(
             attributes.FlashlightDifficulty
         )

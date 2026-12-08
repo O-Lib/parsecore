@@ -243,7 +243,7 @@ class ControlPointInfo:
 
     def DeepClone(self) -> ControlPointInfo:
         """Return a deep copy of this control point info structure."""
-        control_point_info = ControlPointInfo()
+        control_point_info = type(self)()
         for point in self.AllControlPoints:
             control_point_info.Add(point.Time, point.DeepClone())
         return control_point_info

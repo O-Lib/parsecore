@@ -63,11 +63,11 @@ class DifficultyControlPoint(ControlPoint):
             ``True`` if all difficulty properties and time match.
         """
         if not isinstance(value, DifficultyControlPoint):
-            raise NotImplementedError
+            return NotImplemented
         return (
-                super().__eq__(value)
-                and self.GenerateTicks == value.GenerateTicks
-                and self.SliderVelocity == value.SliderVelocity
+            ControlPoint.__eq__(self, value)
+            and self.GenerateTicks == value.GenerateTicks
+            and self.SliderVelocity == value.SliderVelocity
         )
 
 

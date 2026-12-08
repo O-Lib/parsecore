@@ -45,4 +45,4 @@ class ModRelax(Mod):
             A list containing the Autoplay mod class.
         """
         from parsecore.Rulesets.Mods.ModAutoplay import ModAutoplay
-        return [type(ModAutoplay)]
+        return [ModAutoplay]

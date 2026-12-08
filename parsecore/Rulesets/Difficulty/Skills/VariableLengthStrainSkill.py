@@ -27,6 +27,8 @@ from __future__ import annotations
 import bisect
 from dataclasses import dataclass
 
+from Utils.Precision import FloatSum
+
 from parsecore.Rulesets.Difficulty.Preprocessing.DifficultyHitObject import (
     DifficultyHitObject,
 )
@@ -262,7 +264,7 @@ class VariableLengthStrainSkill(Skill):
         if consistent_top_strain == 0.0:
             return float(len(self.ObjectDifficulties))
 
-        return sum(
+        return FloatSum(
             DiffUtils.Logistic(s / consistent_top_strain, 0.88, 10, 1.1)
             for s in self.ObjectDifficulties
         )

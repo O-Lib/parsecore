@@ -26,6 +26,8 @@ from __future__ import annotations
 
 from typing import cast
 
+from Utils.Precision import FloatSum
+
 from parsecore.Rulesets.Difficulty.Preprocessing.DifficultyHitObject import (
     DifficultyHitObject,
 )
@@ -135,7 +137,7 @@ class Flashlight(StrainSkill):
 
     def DifficultyValue(self) -> float:
         """Return the summed section peaks, scaled by beatmap length."""
-        total = sum(self.GetCurrentStrainPeaks())
+        total = FloatSum(self.GetCurrentStrainPeaks())
 
         # Shorter maps spend more of their time at the wider low-combo radius.
         total *= (

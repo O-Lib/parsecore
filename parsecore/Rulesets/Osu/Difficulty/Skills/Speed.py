@@ -26,6 +26,8 @@ from __future__ import annotations
 
 from typing import cast
 
+from Utils.Precision import FloatSum
+
 from parsecore.Rulesets.Difficulty.Preprocessing.DifficultyHitObject import (
     DifficultyHitObject,
 )
@@ -117,7 +119,7 @@ class Speed(HarmonicSkill):
         if max_strain == 0:
             return 0.0
 
-        return sum(
+        return FloatSum(
             DiffUtils.Logistic(strain / max_strain, 0.5, 12.0)
             for strain in self.ObjectDifficulties
         )
@@ -137,7 +139,7 @@ class Speed(HarmonicSkill):
         if consistent_top_object == 0:
             return 0.0
 
-        return sum(
+        return FloatSum(
             DiffUtils.Logistic(s / consistent_top_object, 0.88, 10, 1.1)
             for s in self._slider_strains
         )

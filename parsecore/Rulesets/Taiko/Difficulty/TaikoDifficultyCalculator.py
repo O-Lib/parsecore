@@ -26,6 +26,8 @@ from __future__ import annotations
 
 import math
 
+from Utils.Precision import FloatSum
+
 from parsecore.Beatmaps.Beatmap import Beatmap
 from parsecore.Beatmaps.BeatmapConverter import BeatmapConverter
 from parsecore.Beatmaps.BeatmapProcessor import BeatmapProcessor
@@ -273,8 +275,8 @@ class TaikoDifficultyCalculator(DifficultyCalculator):
         # difficulty sits in a few spikes scores far below one that sustains it.
         top_count = 1 + len(object_peaks) // 20
         top_objects = sorted(object_peaks, reverse=True)[:top_count]
-        top_average = sum(top_objects) / len(top_objects)
-        consistency_factor = sum(object_peaks) / (top_average * len(object_peaks))
+        top_average = FloatSum(top_objects) / len(top_objects)
+        consistency_factor = FloatSum(object_peaks) / (top_average * len(object_peaks))
 
         return difficulty, consistency_factor
 

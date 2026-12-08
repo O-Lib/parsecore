@@ -24,6 +24,8 @@ SOFTWARE.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
+
 # The tolerance osu! allows two doubles by default.
 DOUBLE_EPSILON = 1e-14
 
@@ -82,3 +84,22 @@ def Clamp(value, minimum, maximum):
         The value clamped between minimum and maximum.
     """
     return max(minimum, min(value, maximum))
+
+
+def FloatSum(values: Iterable[float]) -> float:
+    """
+    Sum floating-point values strictly left-to-right, matching C#'s Enumerable.Sum().
+
+    Python 3.11+ changed built-in sum() on floats to use Neumaier
+    compensated summation, which diverges from .NET's naive double
+    accumulation by 1–39 ULP on long strain/object sums.
+    Args:
+        values: The floating-point values to accumulate.
+    Returns:
+        The left-to-right IEEE-754 double sum.
+    """
+    total = 0.0
+    for value in values:
+        total += value
+
+    return total

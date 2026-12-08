@@ -27,6 +27,8 @@ from __future__ import annotations
 import math
 from typing import cast
 
+from Utils.Precision import FloatSum
+
 from parsecore.Rulesets.Difficulty.Preprocessing.DifficultyHitObject import (
     DifficultyHitObject,
 )
@@ -134,7 +136,7 @@ def _consistent_ratio_penalty(
     if len(recent_ratios) <= 1:
         return 1.0
 
-    average = sum(recent_ratios) / len(recent_ratios)
+    average = FloatSum(recent_ratios) / len(recent_ratios)
     max_ratio_deviation = max(abs(r - average) for r in recent_ratios)
 
     return 0.7 + 0.3 * DiffUtils.Smootherstep(max_ratio_deviation, 0.0, 1.0)

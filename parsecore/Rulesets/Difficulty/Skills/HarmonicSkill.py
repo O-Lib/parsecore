@@ -24,6 +24,8 @@ SOFTWARE.
 
 from __future__ import annotations
 
+from Utils.Precision import FloatSum
+
 from parsecore.Rulesets.Difficulty.Preprocessing.DifficultyHitObject import (
     DifficultyHitObject,
 )
@@ -117,7 +119,7 @@ class HarmonicSkill(Skill):
         if consistent_top_object == 0.0:
             return 0.0
 
-        return sum(
+        return FloatSum(
             DiffUtils.Logistic(d / consistent_top_object, 0.88, 10, 1.1)
             for d in self.ObjectDifficulties
         )

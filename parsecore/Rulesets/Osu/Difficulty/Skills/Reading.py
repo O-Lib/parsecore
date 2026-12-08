@@ -27,6 +27,8 @@ from __future__ import annotations
 import math
 from typing import cast
 
+from Utils.Precision import FloatSum
+
 from parsecore.Rulesets.Difficulty.Preprocessing.DifficultyHitObject import (
     DifficultyHitObject,
 )
@@ -164,7 +166,7 @@ class Reading(HarmonicSkill):
         if consistent_top_note == 0:
             return 0.0
 
-        return sum(
+        return FloatSum(
             DiffUtils.Logistic(d / consistent_top_note, 1.15, 5, 1.1)
             for d in self.ObjectDifficulties
         )

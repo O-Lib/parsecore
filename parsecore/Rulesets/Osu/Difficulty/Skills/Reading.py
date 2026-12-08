@@ -27,8 +27,6 @@ from __future__ import annotations
 import math
 from typing import cast
 
-from Utils.Precision import FloatSum
-
 from parsecore.Rulesets.Difficulty.Preprocessing.DifficultyHitObject import (
     DifficultyHitObject,
 )
@@ -45,6 +43,7 @@ from parsecore.Rulesets.Osu.Mods.OsuModMagnetised import OsuModMagnetised
 from parsecore.Rulesets.Osu.Mods.OsuModRelax import OsuModRelax
 from parsecore.Rulesets.Osu.Mods.OsuModTouchDevice import OsuModTouchDevice
 from parsecore.Utils.Interpolation import Lerp
+from parsecore.Utils.Precision import FloatSum
 
 SKILL_MULTIPLIER = 2.5
 REDUCED_DIFFICULTY_DURATION = 60 * 1000

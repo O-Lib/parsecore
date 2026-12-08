@@ -27,14 +27,13 @@ from __future__ import annotations
 import bisect
 from dataclasses import dataclass
 
-from Utils.Precision import FloatSum
-
 from parsecore.Rulesets.Difficulty.Preprocessing.DifficultyHitObject import (
     DifficultyHitObject,
 )
 from parsecore.Rulesets.Difficulty.Skills.Skill import Skill
 from parsecore.Rulesets.Difficulty.Utils import DiffUtils
 from parsecore.Rulesets.Mods.Mod import Mod
+from parsecore.Utils.Precision import FloatSum
 
 
 @dataclass(frozen=True, slots=True)
@@ -75,7 +74,7 @@ class StrainPeak:
             True if both objects are StrainPeak instances with equal values.
         """
         if not isinstance(other, StrainPeak):
-            raise NotImplementedError
+            return NotImplemented
 
         return self.Value == other.Value
 

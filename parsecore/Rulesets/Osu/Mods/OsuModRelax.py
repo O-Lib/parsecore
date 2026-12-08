@@ -37,4 +37,4 @@ class OsuModRelax(ModRelax):
         """Return the list of mod types incompatible with Relax."""
         from parsecore.Rulesets.Osu.Mods.OsuModAutopilot import OsuModAutopilot
         from parsecore.Rulesets.Osu.Mods.OsuModMagnetised import OsuModMagnetised
-        return [*super().IncompatibleMods ,type(OsuModAutopilot), type(OsuModMagnetised)]
+        return [*super().IncompatibleMods, OsuModAutopilot, OsuModMagnetised]

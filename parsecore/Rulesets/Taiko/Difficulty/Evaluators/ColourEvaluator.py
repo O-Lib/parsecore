@@ -27,8 +27,6 @@ from __future__ import annotations
 import math
 from typing import cast
 
-from Utils.Precision import FloatSum
-
 from parsecore.Rulesets.Difficulty.Preprocessing.DifficultyHitObject import (
     DifficultyHitObject,
 )
@@ -45,6 +43,7 @@ from parsecore.Rulesets.Taiko.Difficulty.Preprocessing.Colour.Data.RepeatingHitP
 from parsecore.Rulesets.Taiko.Difficulty.Preprocessing.TaikoDifficultyHitObject import (
     TaikoDifficultyHitObject,
 )
+from parsecore.Utils.Precision import FloatSum
 
 # How close two spacing ratios must be to count as the same rhythm.
 CONSISTENT_RATIO_THRESHOLD = 0.01

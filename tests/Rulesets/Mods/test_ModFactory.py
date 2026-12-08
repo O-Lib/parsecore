@@ -50,6 +50,7 @@ from parsecore.Rulesets.Osu.Difficulty.OsuDifficultyCalculator import (
     OsuDifficultyCalculator,
 )
 from parsecore.Rulesets.Osu.Mods.OsuModClassic import OsuModClassic
+from parsecore.Rulesets.Osu.Mods.OsuModDoubleTime import OsuModDoubleTime
 from parsecore.Rulesets.Osu.Mods.OsuModEasy import OsuModEasy
 from parsecore.Rulesets.Osu.Mods.OsuModHardRock import OsuModHardRock
 from parsecore.Rulesets.Osu.Mods.OsuModHidden import OsuModHidden
@@ -91,7 +92,7 @@ def test_every_entry_can_be_built(ruleset_id):
         ("EZ", 1, TaikoModEasy),
         ("EZ", 2, CatchModEasy),
         ("EZ", 3, ManiaModEasy),
-        ("DT", 0, ModDoubleTime),
+        ("DT", 0, OsuModDoubleTime),
         ("DT", 3, ManiaModDoubleTime),
         ("HT", 3, ManiaModHalfTime),
         ("NC", 3, ManiaModNightcore),

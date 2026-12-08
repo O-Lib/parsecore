@@ -36,4 +36,4 @@ class OsuModTouchDevice(ModTouchDevice):
     @property
     def IncompatibleMods(self) -> list[type]:
         """Return the list of mod types incompatible with Touch Device."""
-        return [*super().IncompatibleMods, type(OsuModAutopilot)]
+        return [*super().IncompatibleMods, OsuModAutopilot]

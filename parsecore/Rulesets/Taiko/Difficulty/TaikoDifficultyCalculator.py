@@ -26,8 +26,6 @@ from __future__ import annotations
 
 import math
 
-from Utils.Precision import FloatSum
-
 from parsecore.Beatmaps.Beatmap import Beatmap
 from parsecore.Beatmaps.BeatmapConverter import BeatmapConverter
 from parsecore.Beatmaps.BeatmapProcessor import BeatmapProcessor
@@ -61,6 +59,7 @@ from parsecore.Rulesets.Taiko.Difficulty.TaikoDifficultyAttributes import (
 )
 from parsecore.Rulesets.Taiko.Mods.TaikoModRelax import TaikoModRelax
 from parsecore.Utils import ModUtils
+from parsecore.Utils.Precision import FloatSum
 
 # The difficulty algorithm this matches, as osu! versions it.
 VERSION = 20260706
@@ -211,7 +210,7 @@ class TaikoDifficultyCalculator(DifficultyCalculator):
         # Each skill is reported as its share of the finished star rating
         # rather than as its own raw value.
         total_skill = rhythm_skill + reading_skill + colour_skill + stamina_skill
-        skill_rating = star_rating / total_skill
+        skill_rating = star_rating / total_skill if total_skill > 0 else 0.0
 
         colour_difficulty = colour_skill * skill_rating
         stamina_difficulty = stamina_skill * skill_rating

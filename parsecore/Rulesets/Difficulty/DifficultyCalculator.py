@@ -97,21 +97,21 @@ class DifficultyCalculator:
         Returns:
             The ruleset's difficulty attributes.
         """
-        mods = mods
-
         self._pre_process(mods)
 
-        skills = self.CreateSkills(self.Beatmap, mods)
+        skills = self.CreateSkills(self.Beatmap, self.playable_mods)
 
         if not self.Beatmap.HitObjects:
-            return self.CreateDifficultyAttributes(self.Beatmap, self.playable_mods, skills)
+            return self.CreateDifficultyAttributes(
+                self.Beatmap, self.playable_mods, skills
+            )
 
         for hit_object in self._get_difficulty_objects():
             for skill in skills:
                 skill.Process(hit_object)
 
         return self.CreateDifficultyAttributes(
-            self.Beatmap, mods, skills
+            self.Beatmap, self.playable_mods, skills
         )
 
     def _pre_process(self, mods: list[Mod]) -> None:

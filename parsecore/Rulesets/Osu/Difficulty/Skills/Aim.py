@@ -27,8 +27,6 @@ from __future__ import annotations
 import math
 from typing import cast
 
-from Utils.Precision import FloatSum
-
 from parsecore.Rulesets.Difficulty.Preprocessing.DifficultyHitObject import (
     DifficultyHitObject,
 )
@@ -52,6 +50,7 @@ from parsecore.Rulesets.Osu.Mods.OsuModRelax import OsuModRelax
 from parsecore.Rulesets.Osu.Mods.OsuModTouchDevice import OsuModTouchDevice
 from parsecore.Rulesets.Osu.Objects.Slider import Slider
 from parsecore.Utils.Interpolation import Lerp
+from parsecore.Utils.Precision import FloatSum
 
 SKILL_MULTIPLIER_SNAP = 70.9
 SKILL_MULTIPLIER_AGILITY = 2.35
@@ -244,8 +243,6 @@ class Aim(VariableLengthStrainSkill):
         """
         difficulty = 0.0
         time = 0.0
-
-        strains = self._get_reduced_strain_peaks()
 
         for strain in self._get_reduced_strain_peaks():
             start_time = time

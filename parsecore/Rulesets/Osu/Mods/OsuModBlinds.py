@@ -41,4 +41,4 @@ class OsuModBlinds(ModBlinds):
     def IncompatibleMods(self) -> list[type]:
         """Return the list of mod types incompatible with Blinds."""
         from parsecore.Rulesets.Osu.Mods.OsuModFlashlight import OsuModFlashlight
-        return [type(OsuModFlashlight)]
+        return [OsuModFlashlight]

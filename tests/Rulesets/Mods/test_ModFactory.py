@@ -177,8 +177,8 @@ def test_the_table_cannot_be_changed_from_outside(ruleset_id):
         (["HD"], [OsuModHidden]),
         (["HR"], [OsuModHardRock]),
         (["EZ"], [OsuModEasy]),
-        (["DT"], [ModDoubleTime]),
-        (["HR", "DT", "HD"], [OsuModHardRock, ModDoubleTime, OsuModHidden]),
+        (["DT"], [OsuModDoubleTime]),
+        (["HR", "DT", "HD"], [OsuModHardRock, OsuModDoubleTime, OsuModHidden]),
     ],
 )
 def test_both_ways_of_naming_a_mod_rate_the_same(beatmap_files, acronyms, classes):

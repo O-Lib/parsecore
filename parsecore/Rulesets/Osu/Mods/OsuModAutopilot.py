@@ -46,5 +46,9 @@ class OsuModAutopilot(Mod):
         from parsecore.Rulesets.Osu.Mods.OsuModMagnetised import OsuModMagnetised
         from parsecore.Rulesets.Osu.Mods.OsuModSpunOut import OsuModSpunOut
         return [
-        type(OsuModSpunOut), type(ModRelax), type(ModAutoplay), type(OsuModMagnetised), type(ModTouchDevice)
-    ]
+            OsuModSpunOut,
+            ModRelax,
+            ModAutoplay,
+            OsuModMagnetised,
+            ModTouchDevice,
+        ]

@@ -81,5 +81,5 @@ class ControlPoint(IControlPoint):
             ``True`` if both control points occur at the same time.
         """
         if not isinstance(value, ControlPoint):
-            raise NotImplementedError
+            return NotImplemented
         return self.Time == value.Time

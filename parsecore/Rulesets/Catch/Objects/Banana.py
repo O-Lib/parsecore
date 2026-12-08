@@ -187,7 +187,7 @@ class BananaHitSampleInfo(HitSampleInfo):
     def __eq__(self, value: object | None) -> bool:
         """Check equality with another sample info object."""
         if not isinstance(value, BananaHitSampleInfo):
-            raise NotImplementedError
+            return NotImplemented
 
         return value is not None
 

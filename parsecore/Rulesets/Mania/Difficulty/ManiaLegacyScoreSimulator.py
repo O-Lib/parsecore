@@ -28,7 +28,6 @@ from parsecore.Beatmaps.Beatmap import Beatmap
 from parsecore.Beatmaps.WorkingBeatmap import WorkingBeatmap
 from parsecore.Rulesets.Mania.Beatmaps.ManiaBeatmapConverter import (
     GetColumnCount,
-    ManiaBeatmapConverter,
 )
 from parsecore.Rulesets.Mania.Mods.ManiaModDaycore import ManiaModDaycore
 from parsecore.Rulesets.Mania.Mods.ManiaModEasy import ManiaModEasy

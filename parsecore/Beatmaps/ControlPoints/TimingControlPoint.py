@@ -69,10 +69,10 @@ class TimingControlPoint(ControlPoint):
             ``True`` if beat length, time signature, bar line settings, and time match.
         """
         if not isinstance(value, TimingControlPoint):
-            raise NotImplementedError
+            return NotImplemented
         return (
-            super().__eq__(value)
-            and self.TimeSignature.__eq__(value)
+            ControlPoint.__eq__(self, value)
+            and self.TimeSignature == value.TimeSignature
             and self.OmitFirstBarLine == value.OmitFirstBarLine
             and self.BeatLength == value.BeatLength
         )

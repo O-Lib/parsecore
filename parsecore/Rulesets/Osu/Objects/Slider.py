@@ -58,8 +58,6 @@ from parsecore.Utils.Vector2 import Vector2
 class Slider(OsuHitObject, IHasPathWithRepeats, IHasSliderVelocity, IHasGenerateTicks):
     """A curve the player traces, optionally repeating."""
 
-    NodeSamples = []
-
     def __init__(self) -> None:
         """Create a slider."""
         super().__init__()

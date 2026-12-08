@@ -218,8 +218,6 @@ class OsuDifficultyCalculator(DifficultyCalculator):
         Returns:
             The beatmap's difficulty attributes, including its star rating.
         """
-        if not beatmap.HitObjects:
-            return OsuDifficultyAttributes(Mods=mods)
 
         aim = next(s for s in skills if isinstance(s, Aim) and s.IncludeSliders)
         aim_without_sliders = next(
@@ -228,6 +226,10 @@ class OsuDifficultyCalculator(DifficultyCalculator):
         speed = next(s for s in skills if isinstance(s, Speed))
         reading = next(s for s in skills if isinstance(s, Reading))
         flashlight = next((s for s in skills if isinstance(s, Flashlight)), None)
+
+        if not beatmap.HitObjects:
+            flashlight_difficulty = 0 if flashlight is not None else None
+            return OsuDifficultyAttributes(Mods=mods, FlashlightDifficulty=flashlight_difficulty)
 
         aim_difficulty_value = aim.DifficultyValue()
         aim_no_sliders_difficulty_value = aim_without_sliders.DifficultyValue()

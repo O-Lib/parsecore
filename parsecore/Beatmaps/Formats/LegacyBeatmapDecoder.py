@@ -270,7 +270,16 @@ class LegacyBeatmapDecoder(LegacyDecoder):
                 time = Parsing.ParseInt(value)
                 metadata.PreviewTime = -1 if time == -1 else int(self._get_offset_time(time))
             case "SampleSet":
-                self._default_sample_bank = LegacySampleBank[value]
+                normalized = value.strip().lower()
+                if normalized == "none":
+                    self._default_sample_bank = LegacySampleBank.None_
+                else:
+                    for bank in LegacySampleBank:
+                        if bank.name.lower() == normalized:
+                            self._default_sample_bank = bank
+                            break
+                    else:
+                        raise KeyError(value)
             case "SampleVolume":
                 self._default_sample_volume = Parsing.ParseInt(value)
             case "StackLeniency":

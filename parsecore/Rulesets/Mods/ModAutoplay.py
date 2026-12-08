@@ -45,4 +45,4 @@ class ModAutoplay(Mod):
             A list of incompatible mod classes.
         """
         from parsecore.Rulesets.Mods.ModRelax import ModRelax
-        return [type(ModRelax), type(ModTouchDevice)]
+        return [ModRelax, ModTouchDevice]

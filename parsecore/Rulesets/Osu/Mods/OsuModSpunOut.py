@@ -38,5 +38,9 @@ class OsuModSpunOut(Mod):
     Description = "Spinners will be automatically completed."
     Type = ModType.Automation
     ScoreMultiplier = 0.9
-    IncompatibleMods = [type(ModAutoplay), type(OsuModAutopilot)]
     Ranked = True
+
+    @property
+    def IncompatibleMods(self) -> list[type]:
+        """Return the list of mod types incompatible with Spun Out."""
+        return [ModAutoplay, OsuModAutopilot]

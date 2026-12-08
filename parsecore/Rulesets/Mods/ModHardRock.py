@@ -53,7 +53,7 @@ class ModHardRock(Mod, IApplicableToDifficulty):
             A list containing the Easy mod class.
         """
         from parsecore.Rulesets.Mods.ModEasy import ModEasy
-        return [type(ModEasy)]
+        return [ModEasy]
 
     def ApplyToDifficulty(self, difficulty: BeatmapDifficulty) -> None:
         """Raise the drain rate, capped at ten.

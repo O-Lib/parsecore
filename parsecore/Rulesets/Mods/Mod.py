@@ -28,6 +28,10 @@ import copy
 
 from parsecore.Rulesets.Mods.ModType import ModType
 
+_MISSING = object()
+# Instance attributes populated at runtime during ApplyToBeatmap, not user settings.
+_RUNTIME_ATTRS = frozenset({"FirstObject"})
+
 
 class Mod:
     """Something the player switches on to change how a beatmap plays."""
@@ -58,15 +62,36 @@ class Mod:
         result = copy.deepcopy(self)
         return result
 
+    def _non_default_settings(self) -> tuple[tuple[str, object], ...]:
+        """Return sorted ``(name, value)`` pairs for settings differing from class defaults."""
+        cls = type(self)
+        items: list[tuple[str, object]] = []
+        for key, value in self.__dict__.items():
+            if key.startswith("_") or key in _RUNTIME_ATTRS:
+                continue
+            default = getattr(cls, key, _MISSING)
+            if value != default:
+                items.append((key, value))
+        items.sort(key=lambda item: item[0])
+        return tuple(items)
+
     def __eq__(self, other: object) -> bool:
-        """Return whether two mods are the same mod."""
-        if isinstance(other, Mod):
-            return type(self) is type(other)
-        return NotImplemented
+        """Return whether two mods are the same type and have identical settings."""
+        if not isinstance(other, Mod):
+            return NotImplemented
+        if type(self) is not type(other):
+            return False
+        keys = (self.__dict__.keys() | other.__dict__.keys()) - _RUNTIME_ATTRS
+        for key in keys:
+            if key.startswith("_"):
+                continue
+            if getattr(self, key, _MISSING) != getattr(other, key, _MISSING):
+                return False
+        return True
 
     def __hash__(self) -> int:
         """Return a hash consistent with equality."""
-        return hash(type(self))
+        return hash((type(self), self._non_default_settings()))
 
     def __repr__(self) -> str:
         """Return the mod's acronym."""

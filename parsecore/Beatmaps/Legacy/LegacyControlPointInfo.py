@@ -24,6 +24,8 @@ SOFTWARE.
 
 from __future__ import annotations
 
+import bisect
+
 from parsecore.Audio.HitSampleInfo import HitSampleInfo, LegacyHitSampleInfo
 from parsecore.Beatmaps.ControlPoints import DifficultyControlPoint as _difficulty
 from parsecore.Beatmaps.ControlPoints import SampleControlPoint as _sample
@@ -32,6 +34,7 @@ from parsecore.Beatmaps.ControlPoints.ControlPointInfo import (
     ControlPointInfo,
     _binary_search,
     _binary_search_with_fallback,
+    _point_time,
 )
 from parsecore.Beatmaps.ControlPoints.DifficultyControlPoint import (
     DifficultyControlPoint,
@@ -51,12 +54,12 @@ class LegacyControlPointInfo(ControlPointInfo):
     @property
     def DifficultyPoints(self) -> list[DifficultyControlPoint]:
         """Return all difficulty control points sorted by time."""
-        return sorted(self.difficultyPoints, key=lambda dp: dp.Time)
+        return self.difficultyPoints
 
     @property
     def SamplePoints(self) -> list[SampleControlPoint]:
         """Return all sample control points sorted by time."""
-        return sorted(self.samplePoints, key=lambda sp: sp.Time)
+        return self.samplePoints
 
     def DifficultyPointAt(self, time: float) -> DifficultyControlPoint:
         """Return the difficulty point in effect at ``time``.
@@ -65,7 +68,7 @@ class LegacyControlPointInfo(ControlPointInfo):
             time: The time in milliseconds.
         """
         return _binary_search_with_fallback(
-            self.DifficultyPoints, time, _difficulty.DEFAULT
+            self.difficultyPoints, time, _difficulty.DEFAULT
         )
 
     def SamplePointAt(self, time: float) -> SampleControlPoint:
@@ -74,8 +77,9 @@ class LegacyControlPointInfo(ControlPointInfo):
         Args:
             time: The time in milliseconds.
         """
-        fallback = self.SamplePoints[0] if self.SamplePoints else _sample.DEFAULT
-        return _binary_search_with_fallback(self.SamplePoints, time, fallback)
+        points = self.samplePoints
+        fallback = points[0] if points else _sample.DEFAULT
+        return _binary_search_with_fallback(points, time, fallback)
 
     def Clear(self) -> None:
         """Remove every control point."""
@@ -90,9 +94,9 @@ class LegacyControlPointInfo(ControlPointInfo):
             control_point: The added control point.
         """
         if isinstance(control_point, DifficultyControlPoint):
-            self.difficultyPoints.append(control_point)
+            bisect.insort_right(self.difficultyPoints, control_point, key=_point_time)
         elif isinstance(control_point, SampleControlPoint):
-            self.samplePoints.append(control_point)
+            bisect.insort_right(self.samplePoints, control_point, key=_point_time)
         super().GroupItemAdded(control_point)
 
     def GroupItemRemoved(self, control_point: ControlPoint) -> None:
@@ -187,5 +191,5 @@ class LegacySampleControlPoint(SampleControlPoint):
             ``True`` if base sample properties and custom sample bank match.
         """
         if not isinstance(value, LegacySampleControlPoint):
-            raise NotImplementedError
+            return NotImplemented
         return super().__eq__(value) and self.CustomSampleBank == value.CustomSampleBank

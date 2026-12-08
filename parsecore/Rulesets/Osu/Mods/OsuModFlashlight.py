@@ -34,4 +34,4 @@ class OsuModFlashlight(ModFlashlight):
     @property
     def IncompatibleMods(self) -> list[type]:
         """Return the list of mod types incompatible with Flashlight."""
-        return [*super().IncompatibleMods, type(OsuModBlinds)]
+        return [*super().IncompatibleMods, OsuModBlinds]

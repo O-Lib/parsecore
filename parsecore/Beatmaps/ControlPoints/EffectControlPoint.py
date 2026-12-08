@@ -63,9 +63,9 @@ class EffectControlPoint(ControlPoint):
             ``True`` if all effect properties and time match.
         """
         if not isinstance(value, EffectControlPoint):
-            raise NotImplementedError
+            return NotImplemented
         return (
-            super().__eq__(value)
+            ControlPoint.__eq__(self, value)
             and self.ScrollSpeed == value.ScrollSpeed
             and self.KiaiMode == value.KiaiMode
         )

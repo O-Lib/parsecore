@@ -24,14 +24,13 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from Utils.Precision import FloatSum
-
 from parsecore.Rulesets.Difficulty.Preprocessing.DifficultyHitObject import (
     DifficultyHitObject,
 )
 from parsecore.Rulesets.Difficulty.Skills.Skill import Skill
 from parsecore.Rulesets.Difficulty.Utils import DiffUtils
 from parsecore.Rulesets.Mods.Mod import Mod
+from parsecore.Utils.Precision import FloatSum
 
 
 class HarmonicSkill(Skill):

@@ -38,6 +38,11 @@ from parsecore.Beatmaps.ControlPoints.TimingControlPoint import TimingControlPoi
 T = TypeVar("T", bound=IControlPoint)
 
 
+def _point_time(point: IControlPoint) -> float:
+    """Return the time a control point takes effect."""
+    return point.Time
+
+
 def _binary_search(points: list[T], time: float) -> T | None:
     """Return the last point at or before ``time``, or ``None``.
 
@@ -47,7 +52,7 @@ def _binary_search(points: list[T], time: float) -> T | None:
     """
     if not points:
         return None
-    idx = bisect.bisect_right([p.Time for p in points], time)
+    idx = bisect.bisect_right(points, time, key=_point_time)
     if idx == 0:
         return None
     return points[idx - 1]
@@ -88,7 +93,7 @@ class ControlPointGroup:
         """
         for existing in self.ControlPoints:
             if type(existing) is type(control_point):
-                self.ControlPoints.remove(existing)
+                self.Remove(existing)
                 break
 
         control_point.AttachGroup(self)
@@ -125,12 +130,12 @@ class ControlPointInfo:
     @property
     def TimingPoints(self) -> list[TimingControlPoint]:
         """Return all timing control points sorted by time."""
-        return sorted(self.timingPoints, key=lambda tp: tp.Time)
+        return self.timingPoints
 
     @property
     def EffectPoints(self) -> list[EffectControlPoint]:
         """Return all effect control points sorted by time."""
-        return sorted(self.effectPoints, key=lambda ep: ep.Time)
+        return self.effectPoints
 
     @property
     def AllControlPoints(self) -> list[ControlPoint]:
@@ -147,8 +152,9 @@ class ControlPointInfo:
             The active timing point; the first one if ``time`` precedes all of
             them, or the global default when there are none.
         """
-        fallback = self.TimingPoints[0] if self.TimingPoints else _timing.DEFAULT
-        return _binary_search_with_fallback(self.TimingPoints, time, fallback)
+        points = self.timingPoints
+        fallback = points[0] if points else _timing.DEFAULT
+        return _binary_search_with_fallback(points, time, fallback)
 
     def EffectPointAt(self, time: float) -> EffectControlPoint:
         """Return the effect point in effect at ``time``.
@@ -156,7 +162,7 @@ class ControlPointInfo:
         Args:
             time: The time in milliseconds.
         """
-        return _binary_search_with_fallback(self.EffectPoints, time, _effect.DEFAULT)
+        return _binary_search_with_fallback(self.effectPoints, time, _effect.DEFAULT)
 
     @property
     def Groups(self) -> list[ControlPointGroup]:
@@ -205,7 +211,7 @@ class ControlPointInfo:
         Args:
             group: The control point group to remove.
         """
-        for control_point in group.ControlPoints:
+        for control_point in list(group.ControlPoints):
             group.Remove(control_point)
 
         self.groups.remove(group)
@@ -255,9 +261,9 @@ class ControlPointInfo:
             control_point: The added control point.
         """
         if isinstance(control_point, TimingControlPoint):
-            self.timingPoints.append(control_point)
+            bisect.insort_right(self.timingPoints, control_point, key=_point_time)
         elif isinstance(control_point, EffectControlPoint):
-            self.effectPoints.append(control_point)
+            bisect.insort_right(self.effectPoints, control_point, key=_point_time)
 
     def GroupItemRemoved(self, control_point: ControlPoint) -> None:
         """Handle internal list updates when a control point is removed from a group.

@@ -50,7 +50,7 @@ class ModEasy(Mod, IApplicableToDifficulty):
             A list containing the HardRock mod class.
         """
         from parsecore.Rulesets.Mods.ModHardRock import ModHardRock
-        return [type(ModHardRock)]
+        return [ModHardRock]
 
     def ApplyToDifficulty(self, difficulty: BeatmapDifficulty) -> None:
         """Halve the settings every ruleset shares.

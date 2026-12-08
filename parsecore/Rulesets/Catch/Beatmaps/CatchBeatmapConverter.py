@@ -24,8 +24,6 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import cast
-
 from parsecore.Beatmaps.Beatmap import Beatmap
 from parsecore.Beatmaps.BeatmapConverter import BeatmapConverter
 from parsecore.Beatmaps.Legacy.LegacyControlPointInfo import LegacyControlPointInfo

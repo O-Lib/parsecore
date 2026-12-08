@@ -85,9 +85,9 @@ class SampleControlPoint(ControlPoint):
             ``True`` if sample bank, volume, and time match.
         """
         if not isinstance(value, SampleControlPoint):
-            raise NotImplementedError
+            return NotImplemented
         return (
-            super().__eq__(value)
+            ControlPoint.__eq__(self, value)
             and self.SampleBank == value.SampleBank
             and self.SampleVolume == value.SampleVolume
         )

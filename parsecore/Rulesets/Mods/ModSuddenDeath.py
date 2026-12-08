@@ -45,4 +45,4 @@ class ModSuddenDeath(Mod):
             A list containing incompatible mod classes, including Perfect.
         """
         from parsecore.Rulesets.Mods.ModPerfect import ModPerfect
-        return [*super().IncompatibleMods, type(ModPerfect)]
+        return [*super().IncompatibleMods, ModPerfect]

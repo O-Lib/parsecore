@@ -144,7 +144,11 @@ class Beatmap(IBeatmap):
                 duration = 0.0
             else:
                 current_time = 0.0 if i == 0 else point.Time
-                next_time = last_time if i == len(timing_points) else timing_points[i + 1].Time
+                next_time = (
+                    last_time
+                    if i == len(timing_points) - 1
+                    else timing_points[i + 1].Time
+                )
                 duration = next_time - current_time
 
             beat_length = round(point.BeatLength, 3)

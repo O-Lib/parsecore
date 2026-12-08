@@ -45,4 +45,4 @@ class OsuModMagnetised(Mod):
     def IncompatibleMods(self) -> list[type]:
         """Return the list of mod types incompatible with Magnetised."""
         from parsecore.Rulesets.Osu.Mods.OsuModAutopilot import OsuModAutopilot
-        return [type(OsuModAutopilot), type(ModAutoplay), type(OsuModRelax)]
+        return [OsuModAutopilot, ModAutoplay, OsuModRelax]

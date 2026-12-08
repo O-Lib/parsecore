@@ -45,4 +45,4 @@ class ModPerfect(Mod):
             A list containing the SuddenDeath mod class.
         """
         from parsecore.Rulesets.Mods.ModSuddenDeath import ModSuddenDeath
-        return [type(ModSuddenDeath)]
+        return [ModSuddenDeath]

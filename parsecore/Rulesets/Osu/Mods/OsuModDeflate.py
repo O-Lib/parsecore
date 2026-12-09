@@ -37,4 +37,15 @@ class OsuModDeflate(ModWithVisibilityAdjustment):
     Name = "Deflate"
     Acronym = "DF"
     Description = "Hit them at the right size!"
-    StartScale: float = f32(Clamp(2.0, 1.0, 25.0))
+    startScale: float = f32(2.0)
+
+    @property
+    def StartScale(self) -> float:
+        return self.startScale
+
+    @StartScale.setter
+    def StartScale(self, value: float) -> None:
+        clamped = Clamp(f32(value), f32(1.0), f32(25.0))
+        rounded = round(clamped / f32(0.1)) * f32(0.1)
+
+        self.startScale = f32(rounded)

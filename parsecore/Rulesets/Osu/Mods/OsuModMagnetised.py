@@ -29,6 +29,7 @@ from parsecore.Rulesets.Mods.ModAutoplay import ModAutoplay
 from parsecore.Rulesets.Mods.ModType import ModType
 from parsecore.Rulesets.Osu.Mods.OsuModRelax import OsuModRelax
 from parsecore.Utils.Precision import Clamp
+from parsecore.Utils.Vector2 import f32
 
 
 class OsuModMagnetised(Mod):
@@ -39,7 +40,18 @@ class OsuModMagnetised(Mod):
     Description = "No need to chase the circles - your cursor is a magnet!"
     Type = ModType.Fun
     ScoreMultiplier = 0.5
-    AttractionStrength: float = Clamp(0.5, 0.05, 1.0)
+    attractionStrength: float = f32(0.5)
+
+    @property
+    def AttractionStrength(self) -> float:
+        return self.attractionStrength
+
+    @AttractionStrength.setter
+    def AttractionStrength(self, value: float) -> None:
+        clamped = Clamp(f32(value), f32(0.05), f32(1.0))
+        rounded = round(clamped / f32(0.05)) * f32(0.05)
+
+        self.attractionStrength = f32(rounded)
 
     @property
     def IncompatibleMods(self) -> list[type]:

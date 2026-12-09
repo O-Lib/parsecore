@@ -41,7 +41,6 @@ class Mod:
     Description: str = ""
     Type: ModType = ModType.Fun
     ScoreMultiplier: float = 1.0
-    incompatibleMods: list[type] = []
     Ranked: bool = False
 
     @property
@@ -51,7 +50,7 @@ class Mod:
         Returns:
             A list of incompatible mod classes.
         """
-        return self.incompatibleMods
+        return []
 
     def DeepClone(self) -> Mod:
         """Return a deep copy of this mod.

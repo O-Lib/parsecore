@@ -45,6 +45,11 @@ class OsuModHidden(ModHidden):
     Description = "Play with no approach circles and fading circles/sliders."
     OnlyFadeApproachCircles: bool = False
 
+    @property
+    def IncompatibleMods(self) -> list[type]:
+        from parsecore.Rulesets.Osu.Mods.OsuModTraceable import OsuModTraceable
+        return [OsuModTraceable]
+
     @staticmethod
     def IsFirstAdjustableObject(hit_object: HitObject) -> bool:
         """Check if a hit object is eligible for hidden fade-in adjustments.

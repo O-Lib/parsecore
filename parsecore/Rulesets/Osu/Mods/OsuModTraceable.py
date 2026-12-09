@@ -40,6 +40,11 @@ class OsuModTraceable(ModTracable):
     Type = ModType.DifficultyIncrease
     Ranked = True
 
+    @property
+    def IncompatibleMods(self) -> list[type]:
+        from parsecore.Rulesets.Osu.Mods.OsuModHidden import OsuModHidden
+        return [OsuModHidden]
+
     @staticmethod
     def IsFirstAdjustableObject(hit_object: HitObject) -> bool:
         """Check if a hit object is eligible for traceable visibility adjustments.

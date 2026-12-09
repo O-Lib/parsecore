@@ -199,7 +199,7 @@ class OsuLegacyScoreMissCalculator:
         # must have dropped a tail.
         max_possible_slider_breaks = min(
             self._attributes.SliderCount,
-            (self._attributes.MaxCombo - self._score.MaxCombo) // 2,
+            int((self._attributes.MaxCombo - self._score.MaxCombo) / 2),
         )
 
         slider_breaks = miss_count - count_miss

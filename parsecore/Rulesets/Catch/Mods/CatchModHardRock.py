@@ -24,6 +24,7 @@ SOFTWARE.
 
 from __future__ import annotations
 
+from parsecore.Rulesets.Mods.IApplicableToBeatmapProcessor import IApplicableToBeatmapProcessor
 from parsecore.Rulesets.Mods.ModHardRock import ADJUST_RATIO, ModHardRock
 from parsecore.Utils.Vector2 import f32
 
@@ -31,7 +32,7 @@ from parsecore.Utils.Vector2 import f32
 CIRCLE_SIZE_RATIO = f32(1.3)
 
 
-class CatchModHardRock(ModHardRock):
+class CatchModHardRock(ModHardRock, IApplicableToBeatmapProcessor):
     """Everything just got a bit harder..."""
 
     def ApplyToDifficulty(self, difficulty) -> None:

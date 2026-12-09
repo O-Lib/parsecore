@@ -34,6 +34,7 @@ from parsecore.Rulesets.Catch.Mods.CatchModFlashlight import CatchModFlashlight
 from parsecore.Rulesets.Catch.Mods.CatchModHalfTime import CatchModHalfTime
 from parsecore.Rulesets.Catch.Mods.CatchModHardRock import CatchModHardRock
 from parsecore.Rulesets.Catch.Mods.CatchModHidden import CatchModHidden
+from parsecore.Rulesets.Catch.Mods.CatchModMirror import CatchModMirror
 from parsecore.Rulesets.Catch.Mods.CatchModNightcore import CatchModNightcore
 from parsecore.Rulesets.Catch.Mods.CatchModNoFail import CatchModNoFail
 from parsecore.Rulesets.Catch.Mods.CatchModRelax import CatchModRelax
@@ -55,6 +56,7 @@ from parsecore.Rulesets.Mania.Mods.ManiaModDualStages import ManiaModDualStages
 from parsecore.Rulesets.Mania.Mods.ManiaModEasy import ManiaModEasy
 from parsecore.Rulesets.Mania.Mods.ManiaModHalfTime import ManiaModHalfTime
 from parsecore.Rulesets.Mania.Mods.ManiaModHardRock import ManiaModHardRock
+from parsecore.Rulesets.Mania.Mods.ManiaModMirror import ManiaModMirror
 from parsecore.Rulesets.Mania.Mods.ManiaModNightcore import ManiaModNightcore
 from parsecore.Rulesets.Mania.Mods.ManiaModNoFail import ManiaModNoFail
 from parsecore.Rulesets.Mods.Mod import Mod
@@ -62,7 +64,6 @@ from parsecore.Rulesets.Mods.ModAutoplay import ModAutoplay
 from parsecore.Rulesets.Mods.ModClassic import ModClassic
 from parsecore.Rulesets.Mods.ModFlashlight import ModFlashlight
 from parsecore.Rulesets.Mods.ModHidden import ModHidden
-from parsecore.Rulesets.Mods.ModMirror import ModMirror
 from parsecore.Rulesets.Mods.ModPerfect import ModPerfect
 from parsecore.Rulesets.Mods.ModScoreV2 import ModScoreV2
 from parsecore.Rulesets.Mods.ModSuddenDeath import ModSuddenDeath
@@ -78,6 +79,7 @@ from parsecore.Rulesets.Osu.Mods.OsuModHalfTime import OsuModHalfTime
 from parsecore.Rulesets.Osu.Mods.OsuModHardRock import OsuModHardRock
 from parsecore.Rulesets.Osu.Mods.OsuModHidden import OsuModHidden
 from parsecore.Rulesets.Osu.Mods.OsuModMagnetised import OsuModMagnetised
+from parsecore.Rulesets.Osu.Mods.OsuModMirror import OsuModMirror
 from parsecore.Rulesets.Osu.Mods.OsuModNightcore import OsuModNightcore
 from parsecore.Rulesets.Osu.Mods.OsuModNoFail import OsuModNoFail
 from parsecore.Rulesets.Osu.Mods.OsuModPerfect import OsuModPerfect
@@ -104,7 +106,6 @@ _NON_SETTING_ATTRS = frozenset(
         "Type",
         "ScoreMultiplier",
         "Ranked",
-        "incompatibleMods",
         "IncompatibleMods",
         "FirstObject",
     }
@@ -130,7 +131,7 @@ _OSU_MODS: dict[str, type[Mod]] = {
     "FL": OsuModFlashlight,
     "BL": OsuModBlinds,
     "CL": OsuModClassic,
-    "MR": ModMirror,
+    "MR": OsuModMirror,
     "AT": ModAutoplay,
     "RX": OsuModRelax,
     "AP": OsuModAutopilot,
@@ -138,6 +139,7 @@ _OSU_MODS: dict[str, type[Mod]] = {
     "DF": OsuModDeflate,
     "MG": OsuModMagnetised,
     "TD": OsuModTouchDevice,
+    "SV2": ModScoreV2,
 }
 
 _TAIKO_MODS: dict[str, type[Mod]] = {
@@ -170,7 +172,7 @@ _CATCH_MODS: dict[str, type[Mod]] = {
     "HD": CatchModHidden,
     "FL": CatchModFlashlight,
     "CL": ModClassic,
-    "MR": ModMirror,
+    "MR": CatchModMirror,
     "AT": ModAutoplay,
     "RX": CatchModRelax,
 }
@@ -188,7 +190,7 @@ _MANIA_MODS: dict[str, type[Mod]] = {
     "HD": ModHidden,
     "FL": ModFlashlight,
     "DS": ManiaModDualStages,
-    "MR": ModMirror,
+    "MR": ManiaModMirror,
     "CL": ModClassic,
     "AT": ModAutoplay,
     "SV2": ModScoreV2,
@@ -256,12 +258,13 @@ def CreateModFromAcronym(acronym: str, ruleset_id: int, **settings: Any) -> Mod:
 
     mod = mod_type()
     for key, value in settings.items():
+        attr = getattr(mod_type, key, None)
         if (
             key.startswith("_")
             or key in _NON_SETTING_ATTRS
             or not hasattr(mod_type, key)
             or callable(getattr(mod_type, key))
-            or isinstance(getattr(mod_type, key), property)
+            or (isinstance(attr, property) and attr.fset is None)
         ):
             raise ValueError(f"{mod_type.__name__} has no setting {key!r}")
         setattr(mod, key, value)

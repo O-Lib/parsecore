@@ -176,6 +176,7 @@ class OsuPerformanceCalculator(PerformanceCalculator):
         self._drain_rate = difficulty.DrainRate
 
         combo_based_estimated_miss_count = self._combo_based_estimated_miss_count(osu_attributes)
+        score_based_estimated_miss_count: float | None = None
 
         if (
             self._using_classic_slider_accuracy
@@ -187,18 +188,17 @@ class OsuPerformanceCalculator(PerformanceCalculator):
             # broke, and what the total falls short by says more than the
             # combo alone does.
             legacy_score_miss_calculator = OsuLegacyScoreMissCalculator(score, osu_attributes)
-            self._effective_miss_count = legacy_score_miss_calculator.Calculate()
+            score_based_estimated_miss_count = legacy_score_miss_calculator.Calculate()
+            self._effective_miss_count = score_based_estimated_miss_count
         else:
             self._effective_miss_count = combo_based_estimated_miss_count
 
-        self._effective_miss_count = max(
-            self._count_miss, self._effective_miss_count
-        )
-        self._effective_miss_count = min(
-            self._total_hits, self._effective_miss_count
-        )
+        self._effective_miss_count = max(self._count_miss, self._effective_miss_count)
+        self._effective_miss_count = min(self._total_hits, self._effective_miss_count)
         self._effective_miss_count = max(0.0, self._effective_miss_count)
 
+        self._aim_estimated_slider_breaks = 0.0
+        self._speed_estimated_slider_breaks = 0.0
         if self._effective_miss_count > 0:
             self._aim_estimated_slider_breaks = self._estimated_slider_breaks(
                 osu_attributes.AimTopWeightedSliderFactor, osu_attributes
@@ -269,6 +269,7 @@ class OsuPerformanceCalculator(PerformanceCalculator):
             Reading=reading_value,
             EffectiveMissCount=self._effective_miss_count,
             ComboBasedEstimatedMissCount=combo_based_estimated_miss_count,
+            ScoreBasedEstimatedMissCount=score_based_estimated_miss_count,
             AimEstimatedSliderBreaks=self._aim_estimated_slider_breaks,
             SpeedEstimatedSliderBreaks=self._speed_estimated_slider_breaks,
             SpeedDeviation=self._speed_deviation,
@@ -384,7 +385,7 @@ class OsuPerformanceCalculator(PerformanceCalculator):
 
         effective_accuracy = DiffUtils.Erf(
             effective_hit_window / self._speed_deviation
-        ) if self._speed_deviation else 0.0
+        ) if self._speed_deviation is not None else 0.0
 
         return speed_value * DiffUtils.Pow(effective_accuracy, 2)
 

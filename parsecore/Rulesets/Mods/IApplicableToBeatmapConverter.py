@@ -24,15 +24,15 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from abc import ABC, abstractmethod
 
 from parsecore.Beatmaps.BeatmapConverter import BeatmapConverter
 
 
-@runtime_checkable
-class IApplicableToBeatmapConverter(Protocol):
+class IApplicableToBeatmapConverter(ABC):
     """A mod that adjusts a converter before it runs."""
 
+    @abstractmethod
     def ApplyToBeatmapConverter(self, beatmap_converter: BeatmapConverter) -> None:
         """Adjust the converter in place.
 

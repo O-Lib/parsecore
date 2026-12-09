@@ -24,9 +24,8 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from abc import ABC
 
 
-@runtime_checkable
-class IApplicableMod(Protocol):
+class IApplicableMod(ABC):
     """A mod that changes something about gameplay."""

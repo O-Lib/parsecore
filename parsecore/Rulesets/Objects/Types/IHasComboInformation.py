@@ -24,13 +24,12 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from abc import ABC, abstractmethod
 
 from parsecore.Rulesets.Objects.Types.IHasCombo import IHasCombo
 
 
-@runtime_checkable
-class IHasComboInformation(IHasCombo, Protocol):
+class IHasComboInformation(IHasCombo, ABC):
     """
     A HitObject that is part of a combo and has extended information
     about its position relative to other combo objects.
@@ -41,6 +40,7 @@ class IHasComboInformation(IHasCombo, Protocol):
     ComboIndexWithOffsets: int
     LastInCombo: bool
 
+    @abstractmethod
     def UpdateComboInformation(self, last_object: IHasComboInformation | None) -> None:
         ...
 

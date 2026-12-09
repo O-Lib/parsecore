@@ -24,15 +24,15 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from abc import ABC, abstractmethod
 
 from parsecore.Beatmaps.BeatmapProcessor import BeatmapProcessor
 
 
-@runtime_checkable
-class IApplicableToBeatmapProcessor(Protocol):
+class IApplicableToBeatmapProcessor(ABC):
     """A mod that configures the beatmap processor."""
 
+    @abstractmethod
     def ApplyToBeatmapProcessor(self, processor: BeatmapProcessor) -> None:
         """Configure the processor before it runs.
 

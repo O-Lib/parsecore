@@ -24,15 +24,15 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from abc import ABC, abstractmethod
 
 from parsecore.Beatmaps.BeatmapDifficulty import BeatmapDifficulty
 
 
-@runtime_checkable
-class IApplicableToDifficulty(Protocol):
+class IApplicableToDifficulty(ABC):
     """A mod that adjusts CS, AR, OD or HP."""
 
+    @abstractmethod
     def ApplyToDifficulty(self, difficulty: BeatmapDifficulty) -> None:
         """Adjust the beatmap's difficulty in place.
 

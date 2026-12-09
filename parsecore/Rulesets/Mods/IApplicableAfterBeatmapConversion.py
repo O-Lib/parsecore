@@ -24,16 +24,16 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from abc import ABC, abstractmethod
 
 from parsecore.Beatmaps.Beatmap import Beatmap
 from parsecore.Rulesets.Mods.IApplicableMod import IApplicableMod
 
 
-@runtime_checkable
-class IApplicableAfterBeatmapConversion(IApplicableMod, Protocol):
+class IApplicableAfterBeatmapConversion(IApplicableMod, ABC):
     """A mod that is applied to the beatmap after conversion has taken place."""
 
+    @abstractmethod
     def ApplyToBeatmap(self, beatmap: Beatmap) -> None:
         """Applies this ``Mod`` to the ``Beatmap`` after conversion has taken place.
 

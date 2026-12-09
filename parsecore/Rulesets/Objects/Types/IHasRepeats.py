@@ -24,7 +24,8 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Protocol, runtime_checkable
+from abc import ABC
+from typing import TYPE_CHECKING
 
 from parsecore.Rulesets.Objects.Types.IHasDuration import IHasDuration
 
@@ -32,8 +33,7 @@ if TYPE_CHECKING:
     from parsecore.Audio.HitSampleInfo import HitSampleInfo
 
 
-@runtime_checkable
-class IHasRepeats(IHasDuration, Protocol):
+class IHasRepeats(IHasDuration, ABC):
     """An object that repeats a number of times."""
 
     RepeatCount: int

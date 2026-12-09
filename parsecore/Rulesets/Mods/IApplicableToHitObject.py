@@ -24,15 +24,16 @@ SOFTWARE.
 
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
 from typing import Protocol, runtime_checkable
 
 from parsecore.Rulesets.Objects.HitObject import HitObject
 
 
-@runtime_checkable
-class IApplicableToHitObject(Protocol):
+class IApplicableToHitObject(ABC):
     """A mod that rewrites each hit object before it is stacked."""
 
+    @abstractmethod
     def ApplyToHitObject(self, hit_object: HitObject) -> None:
         """Modify a single hit object in place.
 

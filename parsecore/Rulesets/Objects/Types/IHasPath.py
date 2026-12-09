@@ -24,14 +24,13 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from abc import ABC
 
 from parsecore.Rulesets.Objects.SliderPath import SliderPath
 from parsecore.Rulesets.Objects.Types.IHasDistance import IHasDistance
 
 
-@runtime_checkable
-class IHasPath(IHasDistance, Protocol):
+class IHasPath(IHasDistance, ABC):
     """An object that has a slider path."""
 
     Path: SliderPath

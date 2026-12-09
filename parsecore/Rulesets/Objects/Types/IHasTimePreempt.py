@@ -24,7 +24,9 @@ SOFTWARE.
 
 from __future__ import annotations
 
+from abc import ABC
 
-class IHasTimePreempt:
+
+class IHasTimePreempt(ABC):
     """An object with a preempt time duration."""
     TimePreempt: float

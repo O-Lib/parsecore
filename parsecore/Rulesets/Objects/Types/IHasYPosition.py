@@ -24,11 +24,10 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from abc import ABC
 
 
-@runtime_checkable
-class IHasYPosition(Protocol):
+class IHasYPosition(ABC):
     """An object with a y position."""
 
     Y: float

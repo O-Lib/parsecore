@@ -24,12 +24,14 @@ SOFTWARE.
 
 from __future__ import annotations
 
+from abc import ABC
+
 from parsecore.Rulesets.Objects.Types.IHasPath import IHasPath
 from parsecore.Rulesets.Objects.Types.IHasRepeats import IHasRepeats, SpanCount
 from parsecore.Utils.Vector2 import Vector2
 
 
-class IHasPathWithRepeats(IHasPath, IHasRepeats):
+class IHasPathWithRepeats(IHasPath, IHasRepeats, ABC):
     """A HitObject that has a curve."""
 
     def CurvePositionAt(self, progress: float) -> Vector2:

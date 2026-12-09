@@ -168,8 +168,15 @@ class Slider(OsuHitObject, IHasPathWithRepeats, IHasSliderVelocity, IHasGenerate
     def ClassicSliderBehaviour(self, value: bool):
         """Set whether classic slider scoring rules apply."""
         self._classic_slider_behaviour = value
-        self.HeadCircle.ClassicSliderBehaviour = value
-        self.TailCircle.ClassicSliderBehaviour = value
+        self._judgement = None
+
+        if self.HeadCircle is not None:
+            self.HeadCircle.ClassicSliderBehaviour = value
+            self.HeadCircle._judgement = None
+
+        if self.TailCircle is not None:
+            self.TailCircle.ClassicSliderBehaviour = value
+            self.TailCircle._judgement = None
 
     def StackedPositionAt(self, progress: float) -> Vector2:
         """Return the stacked position at a fraction of the duration.
@@ -210,9 +217,9 @@ class Slider(OsuHitObject, IHasPathWithRepeats, IHasSliderVelocity, IHasGenerate
         Under lazer slider behaviour the final combo comes from the tail
         circle, so the slider itself is never judged.
         """
-        from parsecore.Rulesets.Osu.Judgements.OsuJudgement import OsuIgnoreJudgement
+        from parsecore.Rulesets.Osu.Judgements.OsuJudgement import OsuIgnoreJudgement, OsuJudgement
 
-        return OsuIgnoreJudgement()
+        return OsuJudgement() if self.ClassicSliderBehaviour else OsuIgnoreJudgement()
 
     def CreateHitWindows(self):
         """Return empty windows; the nested objects carry the real ones."""

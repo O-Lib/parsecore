@@ -33,6 +33,10 @@ class ModRateAdjust(Mod, IApplicableToRate):
 
     SpeedChange: float = 1.0
 
+    @property
+    def IncompatibleMods(self) -> list[type]:
+        return [ModRateAdjust]
+
     def ApplyToRate(self, time: float, rate: float = 1.0) -> float:
         """Return the rate with this mod's multiplier applied.
 

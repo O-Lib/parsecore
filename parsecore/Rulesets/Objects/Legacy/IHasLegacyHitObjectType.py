@@ -24,11 +24,12 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from abc import ABC
+
+from parsecore.Beatmaps.Legacy.LegacyHitObjectType import LegacyHitObjectType
 
 
-@runtime_checkable
-class IHasLegacyHitObjectType(Protocol):
+class IHasLegacyHitObjectType(ABC):
     """An object carrying the raw type flags it was parsed from."""
 
-    LegacyType: int
+    LegacyType: LegacyHitObjectType

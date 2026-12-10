@@ -46,12 +46,11 @@ from parsecore.Rulesets.Mods.ModFactory import (
     GetModsFor,
     UnknownModError,
 )
-from parsecore.Rulesets.Osu.Beatmaps.OsuBeatmapConverter import OsuBeatmapConverter
-from parsecore.Rulesets.Osu.Beatmaps.OsuBeatmapProcessor import OsuBeatmapProcessor
 from parsecore.Rulesets.Osu.Difficulty.OsuDifficultyCalculator import (
     OsuDifficultyCalculator,
 )
 from parsecore.Rulesets.Osu.Mods.OsuModClassic import OsuModClassic
+from parsecore.Rulesets.Osu.Mods.OsuModDoubleTime import OsuModDoubleTime
 from parsecore.Rulesets.Osu.Mods.OsuModEasy import OsuModEasy
 from parsecore.Rulesets.Osu.Mods.OsuModHardRock import OsuModHardRock
 from parsecore.Rulesets.Osu.Mods.OsuModHidden import OsuModHidden
@@ -93,7 +92,7 @@ def test_every_entry_can_be_built(ruleset_id):
         ("EZ", 1, TaikoModEasy),
         ("EZ", 2, CatchModEasy),
         ("EZ", 3, ManiaModEasy),
-        ("DT", 0, ModDoubleTime),
+        ("DT", 0, OsuModDoubleTime),
         ("DT", 3, ManiaModDoubleTime),
         ("HT", 3, ManiaModHalfTime),
         ("NC", 3, ManiaModNightcore),
@@ -130,11 +129,11 @@ def test_no_acronyms_means_no_mods():
 
 def test_settings_reach_the_constructor():
     """A mod that takes a setting is built with it."""
-    mod = CreateModFromAcronym("CL", 0, no_slider_head_accuracy=False)
+    mod = CreateModFromAcronym("CL", 0, NoSliderHeadAccuracy=False)
     assert mod.NoSliderHeadAccuracy is False
 
     (built,) = CreateModsFromAcronyms(
-        ["CL"], 0, settings={"CL": {"no_slider_head_accuracy": False}}
+        ["CL"], 0, settings={"CL": {"NoSliderHeadAccuracy": False}}
     )
     assert built.NoSliderHeadAccuracy is False
 
@@ -178,8 +177,8 @@ def test_the_table_cannot_be_changed_from_outside(ruleset_id):
         (["HD"], [OsuModHidden]),
         (["HR"], [OsuModHardRock]),
         (["EZ"], [OsuModEasy]),
-        (["DT"], [ModDoubleTime]),
-        (["HR", "DT", "HD"], [OsuModHardRock, ModDoubleTime, OsuModHidden]),
+        (["DT"], [OsuModDoubleTime]),
+        (["HR", "DT", "HD"], [OsuModHardRock, OsuModDoubleTime, OsuModHidden]),
     ],
 )
 def test_both_ways_of_naming_a_mod_rate_the_same(beatmap_files, acronyms, classes):
@@ -189,10 +188,8 @@ def test_both_ways_of_naming_a_mod_rate_the_same(beatmap_files, acronyms, classe
     saying the same, never another way of arriving somewhere else.
     """
     def rate(decoded, mods):
-        playable = WorkingBeatmap(decoded).GetPlayableBeatmap(
-            OsuBeatmapConverter, OsuBeatmapProcessor, mods
-        )
-        return OsuDifficultyCalculator(playable, decoded).Calculate(mods).StarRating
+        playable = WorkingBeatmap(decoded)
+        return OsuDifficultyCalculator(playable).Calculate(mods).StarRating
 
     rated = 0
     for path in beatmap_files:

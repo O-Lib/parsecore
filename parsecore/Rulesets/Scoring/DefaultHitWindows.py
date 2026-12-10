@@ -38,7 +38,9 @@ class DefaultHitWindows(HitWindows):
             result: The judgement to test.
         """
         return result in (
+            HitResult.Perfect,
             HitResult.Great,
+            HitResult.Good,
             HitResult.Ok,
             HitResult.Meh,
             HitResult.Miss,

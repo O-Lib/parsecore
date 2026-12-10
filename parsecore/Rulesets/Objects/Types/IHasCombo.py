@@ -24,12 +24,11 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from abc import ABC
 
 
-@runtime_checkable
-class IHasCombo(Protocol):
+class IHasCombo(ABC):
     """An object that can start a new combo."""
 
-    new_combo: bool
-    combo_offset: int
+    NewCombo: bool
+    ComboOffset: int

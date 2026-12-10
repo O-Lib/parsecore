@@ -27,8 +27,17 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from parsecore.Rulesets.Catch.Mods.CatchModDaycore import CatchModDaycore
+from parsecore.Rulesets.Catch.Mods.CatchModDoubleTime import CatchModDoubleTime
 from parsecore.Rulesets.Catch.Mods.CatchModEasy import CatchModEasy
+from parsecore.Rulesets.Catch.Mods.CatchModFlashlight import CatchModFlashlight
+from parsecore.Rulesets.Catch.Mods.CatchModHalfTime import CatchModHalfTime
 from parsecore.Rulesets.Catch.Mods.CatchModHardRock import CatchModHardRock
+from parsecore.Rulesets.Catch.Mods.CatchModHidden import CatchModHidden
+from parsecore.Rulesets.Catch.Mods.CatchModMirror import CatchModMirror
+from parsecore.Rulesets.Catch.Mods.CatchModNightcore import CatchModNightcore
+from parsecore.Rulesets.Catch.Mods.CatchModNoFail import CatchModNoFail
+from parsecore.Rulesets.Catch.Mods.CatchModRelax import CatchModRelax
 from parsecore.Rulesets.Mania.Mods.ManiaKeyMod import (
     ManiaModKey1,
     ManiaModKey2,
@@ -47,38 +56,60 @@ from parsecore.Rulesets.Mania.Mods.ManiaModDualStages import ManiaModDualStages
 from parsecore.Rulesets.Mania.Mods.ManiaModEasy import ManiaModEasy
 from parsecore.Rulesets.Mania.Mods.ManiaModHalfTime import ManiaModHalfTime
 from parsecore.Rulesets.Mania.Mods.ManiaModHardRock import ManiaModHardRock
+from parsecore.Rulesets.Mania.Mods.ManiaModMirror import ManiaModMirror
 from parsecore.Rulesets.Mania.Mods.ManiaModNightcore import ManiaModNightcore
+from parsecore.Rulesets.Mania.Mods.ManiaModNoFail import ManiaModNoFail
 from parsecore.Rulesets.Mods.Mod import Mod
 from parsecore.Rulesets.Mods.ModAutoplay import ModAutoplay
 from parsecore.Rulesets.Mods.ModClassic import ModClassic
-from parsecore.Rulesets.Mods.ModDaycore import ModDaycore
-from parsecore.Rulesets.Mods.ModDoubleTime import ModDoubleTime
 from parsecore.Rulesets.Mods.ModFlashlight import ModFlashlight
-from parsecore.Rulesets.Mods.ModHalfTime import ModHalfTime
 from parsecore.Rulesets.Mods.ModHidden import ModHidden
-from parsecore.Rulesets.Mods.ModMirror import ModMirror
-from parsecore.Rulesets.Mods.ModNightcore import ModNightcore
-from parsecore.Rulesets.Mods.ModNoFail import ModNoFail
 from parsecore.Rulesets.Mods.ModPerfect import ModPerfect
-from parsecore.Rulesets.Mods.ModRelax import ModRelax
 from parsecore.Rulesets.Mods.ModScoreV2 import ModScoreV2
 from parsecore.Rulesets.Mods.ModSuddenDeath import ModSuddenDeath
 from parsecore.Rulesets.Osu.Mods.OsuModAutopilot import OsuModAutopilot
 from parsecore.Rulesets.Osu.Mods.OsuModBlinds import OsuModBlinds
 from parsecore.Rulesets.Osu.Mods.OsuModClassic import OsuModClassic
+from parsecore.Rulesets.Osu.Mods.OsuModDaycore import OsuModDaycore
 from parsecore.Rulesets.Osu.Mods.OsuModDeflate import OsuModDeflate
+from parsecore.Rulesets.Osu.Mods.OsuModDoubleTime import OsuModDoubleTime
 from parsecore.Rulesets.Osu.Mods.OsuModEasy import OsuModEasy
 from parsecore.Rulesets.Osu.Mods.OsuModFlashlight import OsuModFlashlight
+from parsecore.Rulesets.Osu.Mods.OsuModHalfTime import OsuModHalfTime
 from parsecore.Rulesets.Osu.Mods.OsuModHardRock import OsuModHardRock
 from parsecore.Rulesets.Osu.Mods.OsuModHidden import OsuModHidden
 from parsecore.Rulesets.Osu.Mods.OsuModMagnetised import OsuModMagnetised
+from parsecore.Rulesets.Osu.Mods.OsuModMirror import OsuModMirror
+from parsecore.Rulesets.Osu.Mods.OsuModNightcore import OsuModNightcore
 from parsecore.Rulesets.Osu.Mods.OsuModNoFail import OsuModNoFail
+from parsecore.Rulesets.Osu.Mods.OsuModPerfect import OsuModPerfect
 from parsecore.Rulesets.Osu.Mods.OsuModRelax import OsuModRelax
 from parsecore.Rulesets.Osu.Mods.OsuModSpunOut import OsuModSpunOut
 from parsecore.Rulesets.Osu.Mods.OsuModTouchDevice import OsuModTouchDevice
 from parsecore.Rulesets.Osu.Mods.OsuModTraceable import OsuModTraceable
+from parsecore.Rulesets.Taiko.Mods.TaikoModDaycore import TaikoModDaycore
+from parsecore.Rulesets.Taiko.Mods.TaikoModDoubleTime import TaikoModDoubleTime
 from parsecore.Rulesets.Taiko.Mods.TaikoModEasy import TaikoModEasy
+from parsecore.Rulesets.Taiko.Mods.TaikoModFlashlight import TaikoModFlashlight
+from parsecore.Rulesets.Taiko.Mods.TaikoModHalfTime import TaikoModHalfTime
 from parsecore.Rulesets.Taiko.Mods.TaikoModHardRock import TaikoModHardRock
+from parsecore.Rulesets.Taiko.Mods.TaikoModHidden import TaikoModHidden
+from parsecore.Rulesets.Taiko.Mods.TaikoModNightcore import TaikoModNightcore
+from parsecore.Rulesets.Taiko.Mods.TaikoModNoFail import TaikoModNoFail
+from parsecore.Rulesets.Taiko.Mods.TaikoModRelax import TaikoModRelax
+
+_NON_SETTING_ATTRS = frozenset(
+    {
+        "Name",
+        "Acronym",
+        "Description",
+        "Type",
+        "ScoreMultiplier",
+        "Ranked",
+        "IncompatibleMods",
+        "FirstObject",
+    }
+)
 
 
 class UnknownModError(ValueError):
@@ -88,19 +119,19 @@ class UnknownModError(ValueError):
 _OSU_MODS: dict[str, type[Mod]] = {
     "EZ": OsuModEasy,
     "NF": OsuModNoFail,
-    "HT": ModHalfTime,
-    "DC": ModDaycore,
+    "HT": OsuModHalfTime,
+    "DC": OsuModDaycore,
     "HR": OsuModHardRock,
     "SD": ModSuddenDeath,
-    "PF": ModPerfect,
-    "DT": ModDoubleTime,
-    "NC": ModNightcore,
+    "PF": OsuModPerfect,
+    "DT": OsuModDoubleTime,
+    "NC": OsuModNightcore,
     "HD": OsuModHidden,
     "TC": OsuModTraceable,
     "FL": OsuModFlashlight,
     "BL": OsuModBlinds,
     "CL": OsuModClassic,
-    "MR": ModMirror,
+    "MR": OsuModMirror,
     "AT": ModAutoplay,
     "RX": OsuModRelax,
     "AP": OsuModAutopilot,
@@ -108,46 +139,47 @@ _OSU_MODS: dict[str, type[Mod]] = {
     "DF": OsuModDeflate,
     "MG": OsuModMagnetised,
     "TD": OsuModTouchDevice,
+    "SV2": ModScoreV2,
 }
 
 _TAIKO_MODS: dict[str, type[Mod]] = {
     "EZ": TaikoModEasy,
-    "NF": ModNoFail,
-    "HT": ModHalfTime,
-    "DC": ModDaycore,
+    "NF": TaikoModNoFail,
+    "HT": TaikoModHalfTime,
+    "DC": TaikoModDaycore,
     "HR": TaikoModHardRock,
     "SD": ModSuddenDeath,
     "PF": ModPerfect,
-    "DT": ModDoubleTime,
-    "NC": ModNightcore,
-    "HD": ModHidden,
-    "FL": ModFlashlight,
+    "DT": TaikoModDoubleTime,
+    "NC": TaikoModNightcore,
+    "HD": TaikoModHidden,
+    "FL": TaikoModFlashlight,
     "CL": ModClassic,
     "AT": ModAutoplay,
-    "RX": ModRelax,
+    "RX": TaikoModRelax,
 }
 
 _CATCH_MODS: dict[str, type[Mod]] = {
     "EZ": CatchModEasy,
-    "NF": ModNoFail,
-    "HT": ModHalfTime,
-    "DC": ModDaycore,
+    "NF": CatchModNoFail,
+    "HT": CatchModHalfTime,
+    "DC": CatchModDaycore,
     "HR": CatchModHardRock,
     "SD": ModSuddenDeath,
     "PF": ModPerfect,
-    "DT": ModDoubleTime,
-    "NC": ModNightcore,
-    "HD": ModHidden,
-    "FL": ModFlashlight,
+    "DT": CatchModDoubleTime,
+    "NC": CatchModNightcore,
+    "HD": CatchModHidden,
+    "FL": CatchModFlashlight,
     "CL": ModClassic,
-    "MR": ModMirror,
+    "MR": CatchModMirror,
     "AT": ModAutoplay,
-    "RX": ModRelax,
+    "RX": CatchModRelax,
 }
 
 _MANIA_MODS: dict[str, type[Mod]] = {
     "EZ": ManiaModEasy,
-    "NF": ModNoFail,
+    "NF": ManiaModNoFail,
     "HT": ManiaModHalfTime,
     "DC": ManiaModDaycore,
     "HR": ManiaModHardRock,
@@ -158,7 +190,7 @@ _MANIA_MODS: dict[str, type[Mod]] = {
     "HD": ModHidden,
     "FL": ModFlashlight,
     "DS": ManiaModDualStages,
-    "MR": ModMirror,
+    "MR": ManiaModMirror,
     "CL": ModClassic,
     "AT": ModAutoplay,
     "SV2": ModScoreV2,
@@ -206,14 +238,15 @@ def CreateModFromAcronym(acronym: str, ruleset_id: int, **settings: Any) -> Mod:
     Args:
         acronym: The mod's acronym, such as ``"HD"``. Case does not matter.
         ruleset_id: Ruleset id, ``0`` to ``3``.
-        **settings: Anything the mod's constructor takes, such as
-            ``no_slider_head_accuracy=False`` for osu!'s classic mod.
+        **settings: Mod setting overrides in PascalCase, such as
+            ``NoSliderHeadAccuracy=False`` for osu!'s classic mod.
 
     Returns:
         A new mod, the same one its class would have built.
 
     Raises:
         UnknownModError: If the ruleset has no mod with that acronym.
+        ValueError: If an unknown or non-setting attribute name is passed.
     """
     table = GetModsFor(ruleset_id)
     mod_type = table.get(acronym.strip().upper())
@@ -222,7 +255,21 @@ def CreateModFromAcronym(acronym: str, ruleset_id: int, **settings: Any) -> Mod:
             f"ruleset {ruleset_id} has no mod {acronym!r}; "
             f"it has {', '.join(sorted(table))}"
         )
-    return mod_type(**settings)
+
+    mod = mod_type()
+    for key, value in settings.items():
+        attr = getattr(mod_type, key, None)
+        if (
+            key.startswith("_")
+            or key in _NON_SETTING_ATTRS
+            or not hasattr(mod_type, key)
+            or callable(getattr(mod_type, key))
+            or (isinstance(attr, property) and attr.fset is None)
+        ):
+            raise ValueError(f"{mod_type.__name__} has no setting {key!r}")
+        setattr(mod, key, value)
+
+    return mod
 
 
 def CreateModsFromAcronyms(
@@ -239,8 +286,8 @@ def CreateModsFromAcronyms(
         acronyms: The mods' acronyms, such as ``["HD", "DT"]``. An empty list
             means no mods, which is how a score with none is described.
         ruleset_id: Ruleset id, ``0`` to ``3``.
-        settings: Constructor arguments per acronym, such as
-            ``{"CL": {"no_slider_head_accuracy": False}}``.
+        settings: Setting overrides per acronym in PascalCase, such as
+            ``{"CL": {"NoSliderHeadAccuracy": False}}``.
 
     Returns:
         A new mod per acronym, in the order they were given.
@@ -248,8 +295,11 @@ def CreateModsFromAcronyms(
     Raises:
         UnknownModError: If the ruleset has no mod for one of the acronyms, or
             if the same mod is named twice.
+        ValueError: If an unknown or non-setting attribute name is passed.
     """
-    settings = settings or {}
+    normalized_settings = {
+        k.strip().upper(): v for k, v in (settings or {}).items()
+    }
     mods: list[Mod] = []
     seen: set[str] = set()
 
@@ -259,7 +309,9 @@ def CreateModsFromAcronyms(
             raise UnknownModError(f"{key} is named more than once")
         seen.add(key)
         mods.append(
-            CreateModFromAcronym(key, ruleset_id, **dict(settings.get(key, {})))
+            CreateModFromAcronym(
+                key, ruleset_id, **dict(normalized_settings.get(key, {}))
+            )
         )
 
     return mods

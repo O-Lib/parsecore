@@ -59,7 +59,12 @@ def _parse(text: str, parse_limit: float, allow_nan: bool, single: bool) -> floa
     # The narrowing comes before the bounds check, because osu! parses straight
     # into the narrower type and checks that.
     if single:
-        output = f32(output)
+        try:
+            output = f32(output)
+        except OverflowError as exc:
+            raise ParsingError(
+                "value is too low" if output < 0 else "value is too high"
+            ) from exc
 
     if output < -parse_limit:
         raise ParsingError("value is too low")

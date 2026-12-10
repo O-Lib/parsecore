@@ -24,22 +24,28 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from parsecore.Rulesets.Mods.Mod import Mod
-from parsecore.Rulesets.Mods.ModType import ModType
+from parsecore.Rulesets.Mods.ModWithVisibilityAdjustment import (
+    ModWithVisibilityAdjustment,
+)
+from parsecore.Utils.Precision import Clamp
+from parsecore.Utils.Vector2 import f32
 
 
-class OsuModDeflate(Mod):
+class OsuModDeflate(ModWithVisibilityAdjustment):
     """Objects shrink as they approach."""
 
     Name = "Deflate"
     Acronym = "DF"
     Description = "Hit them at the right size!"
-    Type = ModType.Fun
+    startScale: float = f32(2.0)
 
-    def __init__(self, start_scale: float = 2.0) -> None:
-        """Create the mod.
+    @property
+    def StartScale(self) -> float:
+        return self.startScale
 
-        Args:
-            start_scale: How large objects begin, relative to their real size.
-        """
-        self.StartScale = start_scale
+    @StartScale.setter
+    def StartScale(self, value: float) -> None:
+        clamped = Clamp(f32(value), f32(1.0), f32(25.0))
+        rounded = round(clamped / f32(0.1)) * f32(0.1)
+
+        self.startScale = f32(rounded)

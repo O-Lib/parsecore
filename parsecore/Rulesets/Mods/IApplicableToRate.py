@@ -24,18 +24,20 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from abc import ABC, abstractmethod
 
 
-@runtime_checkable
-class IApplicableToRate(Protocol):
+class IApplicableToRate(ABC):
     """A mod that speeds the beatmap up or slows it down."""
 
-    def ApplyToRate(self, time: float, rate: float) -> float:
+    @abstractmethod
+    def ApplyToRate(self, time: float, rate: float = 1.0) -> float:
         """Return the rate in effect at a point in time.
 
         Args:
             time: The time in the beatmap.
             rate: The rate before this mod is applied.
+
+        Returns:
+            The adjusted playback rate.
         """
-        ...

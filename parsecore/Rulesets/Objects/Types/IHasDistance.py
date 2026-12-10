@@ -24,11 +24,10 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from abc import ABC
 
 
-@runtime_checkable
-class IHasDistance(Protocol):
+class IHasDistance(ABC):
     """An object that spans a distance."""
 
-    distance: float
+    Distance: float

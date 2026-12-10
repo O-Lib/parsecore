@@ -73,7 +73,7 @@ def test_stack_height_reaches_nested_objects():
     slider.StackHeight = 3
 
     for nested in slider.NestedHitObjects:
-        assert cast(Slider, nested).StackHeight == 3
+        assert cast(OsuHitObject, nested).StackHeight == 3
 
 
 def test_preempt_time_is_a_whole_number():

@@ -34,6 +34,7 @@ from parsecore.Rulesets.Objects.Legacy.ConvertHitCircle import ConvertHitCircle
 from parsecore.Rulesets.Objects.Legacy.LegacyRulesetExtensions import (
     GetPrecisionAdjustedBeatLength,
 )
+from parsecore.Rulesets.Objects.Types.IHasSliderVelocity import IHasSliderVelocity
 from parsecore.Rulesets.Osu.Beatmaps.OsuBeatmapConverter import OsuBeatmapConverter
 from parsecore.Rulesets.Osu.Beatmaps.OsuBeatmapProcessor import OsuBeatmapProcessor
 from parsecore.Rulesets.Osu.Objects.HitCircle import HitCircle
@@ -125,10 +126,12 @@ def test_slider_velocity_uses_a_precision_adjusted_beat_length():
     """
     timing_point = TimingControlPoint(BeatLength=346.820809248555)
 
-    class _HasVelocity:
+    class HitObjectWithSliderVelocity(IHasSliderVelocity):
         SliderVelocityMultiplier = 0.7500000000000019
 
-    adjusted = GetPrecisionAdjustedBeatLength(_HasVelocity(), timing_point, "osu")
+    adjusted = GetPrecisionAdjustedBeatLength(
+        HitObjectWithSliderVelocity(), timing_point, "osu"
+    )
 
     naive = timing_point.BeatLength * (4 / 3)
     assert adjusted != naive
@@ -145,12 +148,12 @@ def test_slider_duration_is_derived_by_subtraction():
 
 def test_unknown_ruleset_is_rejected_for_beat_length():
     """Only the four legacy rulesets have a precision-adjusted beat length."""
-    class _HasVelocity:
+    class HitObjectWithSliderVelocity(IHasSliderVelocity):
         SliderVelocityMultiplier = 1.0
 
     with pytest.raises(ValueError):
         GetPrecisionAdjustedBeatLength(
-            _HasVelocity(), TimingControlPoint(), "not-a-ruleset"
+            HitObjectWithSliderVelocity(), TimingControlPoint(), "not-a-ruleset"
         )
 
 

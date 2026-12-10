@@ -30,6 +30,7 @@ from parsecore.Beatmaps.ControlPoints.ControlPointInfo import ControlPointInfo
 from parsecore.Beatmaps.ControlPoints.TimingControlPoint import TimingControlPoint
 from parsecore.Beatmaps.Formats.LegacyBeatmapDecoder import LegacyBeatmapDecoder
 from parsecore.Beatmaps.WorkingBeatmap import WorkingBeatmap
+from parsecore.Rulesets.Objects.Legacy.ConvertHitCircle import ConvertHitCircle
 from parsecore.Rulesets.Objects.Legacy.LegacyRulesetExtensions import (
     GetPrecisionAdjustedBeatLength,
 )
@@ -111,7 +112,7 @@ def test_first_object_after_a_break_starts_a_combo():
         "200,100,5000,1,0\n"
     )
 
-    osu_object = cast(OsuHitObject, beatmap.HitObjects[1])
+    osu_object = cast(ConvertHitCircle, beatmap.HitObjects[1])
     assert osu_object.NewCombo is True
 
 

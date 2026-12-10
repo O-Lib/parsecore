@@ -24,9 +24,12 @@ SOFTWARE.
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from parsecore.Beatmaps.Beatmap import Beatmap
 from parsecore.Beatmaps.BeatmapConverter import BeatmapConverter
 from parsecore.Beatmaps.BeatmapProcessor import BeatmapProcessor
+
 from parsecore.Rulesets.Mods.IApplicableAfterBeatmapConversion import (
     IApplicableAfterBeatmapConversion,
 )
@@ -68,10 +71,16 @@ class WorkingBeatmap:
 
         Returns:
             The converted, processed beatmap.
+
+        Raises:
+            ValueError: If the beatmap cannot be converter by ``converter_type``
         """
         mods = list(mods or [])
 
         converter = converter_type(self.Beatmap)
+
+        if self.Beatmap.HitObjects and not converter.CanConvert():
+            raise ValueError(f"The beatmap cannot be converted by {converter_type.__name__}.")
 
         # Conversion mods run first: the shape of the converted beatmap, such
         # as how many mania columns it gets, cannot be changed afterwards.

@@ -21,7 +21,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
-
+from parsecore.Beatmaps.Beatmap import Beatmap
 from parsecore.Beatmaps.Formats.LegacyBeatmapDecoder import LegacyBeatmapDecoder
 from parsecore.Beatmaps.WorkingBeatmap import WorkingBeatmap
 from parsecore.Rulesets.Catch.Beatmaps.CatchBeatmapConverter import (
@@ -51,7 +51,7 @@ def decode(objects: str, cs: float = 4.0):
     return LegacyBeatmapDecoder.FromText(HEADER.format(cs=cs) + objects)
 
 
-def convert(objects: str, cs: float = 4.0, mods=None):
+def convert(objects: str, cs: float = 4.0, mods=None) -> tuple[WorkingBeatmap, Beatmap]:
     """Return a playable catch beatmap for written-out hit object lines.
 
     Args:
@@ -60,11 +60,11 @@ def convert(objects: str, cs: float = 4.0, mods=None):
         mods: The mods to convert under.
     """
     decoded = decode(objects, cs)
-    if mods:
-        return WorkingBeatmap(decoded).GetPlayableBeatmap(
-            CatchBeatmapConverter, CatchBeatmapProcessor, mods
-        )
-    return WorkingBeatmap(decoded)
+    working_beatmap = WorkingBeatmap(decoded)
+    return (
+        working_beatmap,
+        working_beatmap.GetPlayableBeatmap(CatchBeatmapConverter, CatchBeatmapProcessor, mods)
+    )
 
 
 def fruits_at(*positions: float, gap: float = 500.0) -> str:

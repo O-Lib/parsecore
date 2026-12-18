@@ -21,6 +21,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
+from typing import cast
 
 import pytest
 
@@ -32,6 +33,7 @@ from parsecore.Rulesets.Catch.Beatmaps.CatchBeatmapProcessor import (
     CatchBeatmapProcessor,
 )
 from parsecore.Rulesets.Catch.Objects.Banana import Banana, BananaShower
+from parsecore.Rulesets.Catch.Objects.CatchHitObject import CatchHitObject
 from parsecore.Rulesets.Catch.Objects.Droplet import Droplet, TinyDroplet
 from parsecore.Rulesets.Catch.Objects.Fruit import Fruit
 from parsecore.Rulesets.Catch.Objects.JuiceStream import JuiceStream
@@ -109,10 +111,7 @@ def test_the_catch_width_narrows_as_the_circle_size_grows(circle_size):
 
 def test_a_juice_stream_drops_fruit_at_both_ends():
     """A stream that is only long enough for its ends drops exactly two."""
-    beatmap = convert("0,192,1000,2,0,L|100:192,1,100\n")
-    playable_beatmap = beatmap.GetPlayableBeatmap(
-        CatchBeatmapConverter, CatchBeatmapProcessor, []
-    )
+    _, playable_beatmap = convert("0,192,1000,2,0,L|100:192,1,100\n")
     stream = playable_beatmap.HitObjects[0]
 
     assert isinstance(stream, JuiceStream)
@@ -125,11 +124,8 @@ def test_a_juice_stream_drops_fruit_at_both_ends():
 
 def test_a_juice_stream_fills_a_long_gap_with_tiny_droplets():
     """A gap wider than eighty milliseconds is filled with tiny droplets."""
-    beatmap = convert("0,192,1000,2,0,L|400:192,1,400\n")
-    playable_beatmap = beatmap.GetPlayableBeatmap(
-        CatchBeatmapConverter, CatchBeatmapProcessor, []
-    )
-    stream = playable_beatmap.HitObjects[0]
+    _, playable_beatmap = convert("0,192,1000,2,0,L|400:192,1,400\n")
+    stream = cast(JuiceStream, playable_beatmap.HitObjects[0])
 
     tiny = [n for n in stream.NestedHitObjects if isinstance(n, TinyDroplet)]
 
@@ -140,11 +136,8 @@ def test_a_juice_stream_fills_a_long_gap_with_tiny_droplets():
 
 def test_a_repeated_juice_stream_drops_fruit_at_every_node():
     """Each end and repeat of a stream drops a fruit."""
-    beatmap = convert("0,192,1000,2,0,L|100:192,3,100\n")
-    playable_beatmap = beatmap.GetPlayableBeatmap(
-        CatchBeatmapConverter, CatchBeatmapProcessor, []
-    )
-    stream = playable_beatmap.HitObjects[0]
+    _, playable_beatmap = convert("0,192,1000,2,0,L|100:192,3,100\n")
+    stream = cast(JuiceStream, playable_beatmap.HitObjects[0])
 
     fruit = [n for n in stream.NestedHitObjects if isinstance(n, Fruit)]
 
@@ -154,10 +147,7 @@ def test_a_repeated_juice_stream_drops_fruit_at_every_node():
 
 def test_a_banana_shower_drops_bananas_across_the_playfield():
     """A shower fills its duration with bananas at scattered positions."""
-    beatmap = convert("256,192,1000,12,0,3000\n")
-    playable_beatmap = beatmap.GetPlayableBeatmap(
-        CatchBeatmapConverter, CatchBeatmapProcessor, []
-    )
+    _, playable_beatmap = convert("256,192,1000,12,0,3000\n")
     shower = playable_beatmap.HitObjects[0]
 
     assert isinstance(shower, BananaShower)
@@ -174,10 +164,8 @@ def test_a_tiny_droplet_is_still_a_droplet():
 
 def test_a_fruit_falls_where_the_beatmap_put_it():
     """A plain circle becomes a fruit at the same position."""
-    beatmap = convert(fruits_at(100.0, 200.0, 300.0))
-    playable_beatmap = beatmap.GetPlayableBeatmap(
-        CatchBeatmapConverter, CatchBeatmapProcessor, []
-    )
+    _, playable_beatmap = convert(fruits_at(100.0, 200.0, 300.0))
+    hit_objects = cast(list[CatchHitObject], playable_beatmap.HitObjects)
 
-    assert [h.EffectiveX for h in playable_beatmap.HitObjects] == [100.0, 200.0, 300.0]
+    assert [h.EffectiveX for h in hit_objects] == [100.0, 200.0, 300.0]
     assert all(isinstance(h, Fruit) for h in playable_beatmap.HitObjects)

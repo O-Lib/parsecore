@@ -279,3 +279,14 @@ class FileHitSampleInfo(LegacyHitSampleInfo):
             The copy.
         """
         return FileHitSampleInfo(self.Filename, Volume if Volume is not None else self.Volume)
+
+    def WithCustomBank(
+            self,
+            Name: str | None = None,
+            Bank: str | None = None,
+            Volume: int | None = None,
+            EditorAutoBank: bool | None = None,
+            CustomSampleBank: int | None = None,
+            IsLayered: bool | None = None
+    ) -> FileHitSampleInfo:
+        return self.With(Volume=Volume)

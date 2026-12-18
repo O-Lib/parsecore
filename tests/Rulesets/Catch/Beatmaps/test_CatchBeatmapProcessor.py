@@ -23,12 +23,6 @@ SOFTWARE.
 """
 
 from parsecore.Rulesets.Catch.Beatmaps.CatchBeatmap import GetPalpableObjects
-from parsecore.Rulesets.Catch.Beatmaps.CatchBeatmapConverter import (
-    CatchBeatmapConverter,
-)
-from parsecore.Rulesets.Catch.Beatmaps.CatchBeatmapProcessor import (
-    CatchBeatmapProcessor,
-)
 from parsecore.Rulesets.Catch.Mods.CatchModHardRock import CatchModHardRock
 from parsecore.Rulesets.Catch.Objects.Banana import Banana
 from parsecore.Rulesets.Catch.Objects.CatchHitObject import CatchHitObject

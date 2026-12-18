@@ -26,12 +26,6 @@ from typing import cast
 import pytest
 
 from parsecore.Beatmaps.BeatmapDifficulty import BeatmapDifficulty
-from parsecore.Rulesets.Catch.Beatmaps.CatchBeatmapConverter import (
-    CatchBeatmapConverter,
-)
-from parsecore.Rulesets.Catch.Beatmaps.CatchBeatmapProcessor import (
-    CatchBeatmapProcessor,
-)
 from parsecore.Rulesets.Catch.Objects.Banana import Banana, BananaShower
 from parsecore.Rulesets.Catch.Objects.CatchHitObject import CatchHitObject
 from parsecore.Rulesets.Catch.Objects.Droplet import Droplet, TinyDroplet

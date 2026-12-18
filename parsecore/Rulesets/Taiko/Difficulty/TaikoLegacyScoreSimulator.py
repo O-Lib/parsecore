@@ -228,12 +228,13 @@ class TaikoLegacyScoreSimulator(ILegacyScoreSimulator):
 
             hittable_end_time = drum_roll.EndTime + int(min_hit_delay) if endpoint_hittable else drum_roll.EndTime
 
-            while drum_roll.StartTime < hittable_end_time:
+            time = drum_roll.StartTime
+            while time < hittable_end_time:
                 drum_roll_tick = DrumRollTick(drum_roll)
                 drum_roll_tick.IsStrong = drum_roll.IsStrong
                 self._simulate_hit(drum_roll_tick, None, attributes)
 
-                drum_roll.StartTime += min_hit_delay
+                time += min_hit_delay
             return
 
         elif isinstance(hit_object, StrongNestedHitObject):

@@ -159,7 +159,7 @@ def test_only_the_six_mania_judgements_are_awarded():
 )
 def test_a_mod_reaches_the_notes_of_a_beatmap(mod, expected):
     """The mods are applied to every note the beatmap ends up with."""
-    beatmap = convert(
+    (_, beatmap) = convert(
         decode_mania(notes_in(0, 1, keys=4), keys=4, od=5.0),
         [] if mod is None else [mod()],
     )
@@ -174,7 +174,7 @@ def test_a_mod_reaches_the_notes_of_a_beatmap(mod, expected):
 )
 def test_a_mod_reaches_both_ends_of_a_hold(mod, expected):
     """A hold is judged through its head and tail, so both must be adjusted."""
-    beatmap = convert(
+    (_, beatmap) = convert(
         decode_mania(hold(1, 1000, 2000, keys=4), keys=4, od=5.0),
         [] if mod is None else [mod()],
     )

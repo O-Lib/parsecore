@@ -21,15 +21,19 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
+from typing import cast
 
 import pytest
 
+from parsecore.Audio.HitSampleInfo import HitSampleInfo
+from parsecore.Rulesets.Mania.Beatmaps.ManiaBeatmap import ManiaBeatmap
 from parsecore.Rulesets.Mania.Objects.HeadNote import HeadNote
 from parsecore.Rulesets.Mania.Objects.HoldNote import (
     CreateDefaultNodeSamples,
     HoldNote,
 )
 from parsecore.Rulesets.Mania.Objects.HoldNoteBody import HoldNoteBody
+from parsecore.Rulesets.Mania.Objects.ManiaHitObject import ManiaHitObject
 from parsecore.Rulesets.Mania.Objects.Note import Note
 from parsecore.Rulesets.Mania.Objects.TailNote import TailNote
 from parsecore.Rulesets.Scoring.HitResult import HitResult
@@ -157,9 +161,9 @@ def test_a_hold_only_sounds_where_it_starts():
     hold_note.Column = 0
 
     held = hold_note
-    held.Samples = ["a sample"]
+    held.Samples = [HitSampleInfo("a sample")]
 
-    assert CreateDefaultNodeSamples(held) == [["a sample"], []]
+    assert CreateDefaultNodeSamples(held) == [held.Samples, []]
 
 
 def test_a_hold_body_is_never_hit_on_its_own():
@@ -187,16 +191,17 @@ def test_a_hold_itself_is_never_hit_either():
 
 def test_a_mania_beatmap_keeps_the_columns_it_was_written_for():
     """Notes in a mania beatmap pass through into the column they name."""
-    beatmap = convert(decode_mania(notes_in(0, 1, 2, 3), keys=4), [])
+    (_, beatmap) = convert(decode_mania(notes_in(0, 1, 2, 3), keys=4))
+    beatmap = cast(ManiaBeatmap, beatmap)
 
     assert beatmap.TotalColumns == 4
-    assert [h.Column for h in beatmap.HitObjects] == [0, 1, 2, 3]
+    assert [h.Column for h in beatmap.HitObjects if isinstance(h, ManiaHitObject)] == [0, 1, 2, 3]
     assert all(isinstance(h, Note) for h in beatmap.HitObjects)
 
 
 def test_a_mania_hold_passes_through_as_a_hold():
     """A hold written for mania keeps its column and its length."""
-    beatmap = convert(decode_mania(hold(2, 1000, 1800, keys=4), keys=4), [])
+    (_, beatmap) = convert(decode_mania(hold(2, 1000, 1800, keys=4), keys=4))
     held = beatmap.HitObjects[0]
 
     assert isinstance(held, HoldNote)

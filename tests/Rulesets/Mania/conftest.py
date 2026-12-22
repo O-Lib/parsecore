@@ -21,7 +21,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
-
+from parsecore.Beatmaps.Beatmap import Beatmap
 from parsecore.Beatmaps.Formats.LegacyBeatmapDecoder import LegacyBeatmapDecoder
 from parsecore.Beatmaps.WorkingBeatmap import WorkingBeatmap
 from parsecore.Rulesets.Mania.Beatmaps.ManiaBeatmapConverter import (
@@ -70,18 +70,19 @@ def decode_osu(objects: str, od: float = 7.0):
     return LegacyBeatmapDecoder.FromText(OSU_HEADER.format(od=od) + objects)
 
 
-def convert(decoded, mods=None):
+def convert(decoded, mods=None) -> tuple[WorkingBeatmap, Beatmap]:
     """Return a decoded beatmap as mania plays it.
 
     Args:
         decoded: The decoded beatmap.
         mods: The mods to convert under.
     """
-    if mods is None:
-        return WorkingBeatmap(decoded)
 
-    return WorkingBeatmap(decoded).GetPlayableBeatmap(
-        ManiaBeatmapConverter, None, mods
+    working_beatmap = WorkingBeatmap(decoded)
+
+    return (
+        working_beatmap,
+        working_beatmap.GetPlayableBeatmap(ManiaBeatmapConverter, mods=mods)
     )
 
 

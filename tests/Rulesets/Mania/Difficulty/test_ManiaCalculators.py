@@ -201,7 +201,8 @@ def test_a_beatmap_matches_osu(
 
 def test_an_empty_beatmap_rates_at_zero():
     """A beatmap with nothing to play is worth no stars."""
-    attributes = ManiaDifficultyCalculator(convert(decode_mania(""))).Calculate([])
+    (working_beatmap, _) = convert(decode_mania(""))
+    attributes = ManiaDifficultyCalculator(working_beatmap).Calculate([])
 
     assert attributes.StarRating == 0.0
     assert attributes.MaxCombo == 0
@@ -209,9 +210,9 @@ def test_an_empty_beatmap_rates_at_zero():
 
 def test_a_hold_is_worth_combo_for_every_tenth_of_a_second():
     """A hold is worth its head plus one for each tick it would award."""
-    beatmap = convert(decode_mania(hold(0, 1000, 1550, keys=4), keys=4))
+    (working_beatmap, _) = convert(decode_mania(hold(0, 1000, 1550, keys=4), keys=4))
 
-    attributes = ManiaDifficultyCalculator(beatmap).Calculate([])
+    attributes = ManiaDifficultyCalculator(working_beatmap).Calculate([])
 
     assert attributes.MaxCombo == 1 + 5
 
@@ -227,11 +228,10 @@ def test_a_faster_beatmap_is_harder():
     """
     objects = notes_in(*[i % 4 for i in range(60)], keys=4, gap=200.0)
     decoded = decode_mania(objects, keys=4)
+    (working_beatmap, _) = convert(decoded)
 
-    plain = ManiaDifficultyCalculator(convert(decoded)).Calculate([])
-    fast = ManiaDifficultyCalculator(
-        convert(decoded)
-    ).Calculate([ManiaModDoubleTime()])
+    plain = ManiaDifficultyCalculator(working_beatmap).Calculate([])
+    fast = ManiaDifficultyCalculator(working_beatmap).Calculate([ManiaModDoubleTime()])
 
     assert plain.StarRating == 1.2219015455650597
     assert fast.StarRating == 1.5191211086119376
@@ -259,9 +259,8 @@ def test_the_order_a_chord_is_written_in_can_change_the_rating(order, star_ratin
     objects = "".join(_note_line(column, 1000) for column in order)
     objects += _note_line(0, 1600)
 
-    attributes = ManiaDifficultyCalculator(
-        convert(decode_mania(objects, keys=4))
-    ).Calculate([])
+    (working_beatmap, _) = convert(decode_mania(objects, keys=4))
+    attributes = ManiaDifficultyCalculator(working_beatmap).Calculate([])
 
     assert attributes.StarRating == star_rating
 
@@ -290,10 +289,7 @@ def test_easy_halves_what_a_score_is_worth():
 
 def test_nothing_is_awarded_below_eighty_per_cent():
     """The pp curve starts at eighty per cent accuracy and not before."""
-    working_beatmap = convert(decode_mania(notes_in(*range(4), keys=4) * 1, keys=4))
-    beatmap = working_beatmap.GetPlayableBeatmap(
-        ManiaBeatmapConverter, None, []
-    )
+    (working_beatmap, beatmap) = convert(decode_mania(notes_in(*range(4), keys=4) * 1, keys=4))
     attributes = ManiaDifficultyCalculator(working_beatmap).Calculate([])
 
     poor = ScoreInfo(
@@ -309,10 +305,7 @@ def test_nothing_is_awarded_below_eighty_per_cent():
 
 def test_a_three_hundred_and_twenty_is_worth_more_than_a_three_hundred():
     """Mania weighs its two best judgements apart, unlike the accuracy shown."""
-    working_beatmap = convert(decode_mania(notes_in(*range(4), keys=4), keys=4))
-    beatmap = working_beatmap.GetPlayableBeatmap(
-        ManiaBeatmapConverter, None, []
-    )
+    (working_beatmap, beatmap) = convert(decode_mania(notes_in(*range(4), keys=4), keys=4))
     attributes = ManiaDifficultyCalculator(working_beatmap).Calculate([])
 
     def worth(result):

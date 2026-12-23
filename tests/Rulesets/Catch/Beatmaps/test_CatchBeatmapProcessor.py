@@ -92,16 +92,17 @@ def test_a_narrower_plate_turns_dashes_into_hyper_dashes():
 def test_bananas_are_scattered_the_same_way_every_time():
     """The scatter comes from a fixed seed, so a beatmap always replays."""
     objects = "256,192,1000,12,0,3000\n"
-    _, playable_beatmap = convert(objects)
+    _, first_beatmap = convert(objects)
+    _, second_beatmap = convert(objects)
 
     first = [
         h.EffectiveX
-        for h in GetPalpableObjects(playable_beatmap.HitObjects)
+        for h in GetPalpableObjects(first_beatmap.HitObjects)
         if isinstance(h, Banana)
     ]
     second = [
         h.EffectiveX
-        for h in GetPalpableObjects(playable_beatmap.HitObjects)
+        for h in GetPalpableObjects(second_beatmap.HitObjects)
         if isinstance(h, Banana)
     ]
 

@@ -10,7 +10,7 @@ on:
       - 'pyproject.toml'
       - '.github/workflows/ci.yml'
   pull_request:
-    branches: [main]
+    branches: [master]
     paths:
       - 'parsecore/**'
       - 'tests/**'

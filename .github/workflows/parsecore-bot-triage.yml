@@ -30,6 +30,7 @@ jobs:
   triage:
     name: Greet and label
     runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'pull_request_review' || github.event.pull_request.head.repo.full_name == github.repository }}
     steps:
       - name: Mint app token
         id: app-token

@@ -17,11 +17,9 @@ body:
       description: How would you like to use it? A code example helps a lot.
       render: python
       placeholder: |
-        from parsecore.Beatmaps.Formats.LegacyStoryboardDecoder import (
-            LegacyStoryboardDecoder,
-        )
+        from parsecore.Beatmaps.Formats.LegacyBeatmapDecoder import LegacyBeatmapDecoder
 
-        storyboard = LegacyStoryboardDecoder.FromPath("map.osu")
+        beatmap = LegacyBeatmapDecoder.FromPath("map.osu")
     validations:
       required: true
   - type: textarea

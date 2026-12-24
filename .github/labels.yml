@@ -137,7 +137,7 @@
 
 - name: "PR: Needs Rebase"
   color: "fbca04"
-  description: "Branch needs to be rebased on main"
+  description: "Branch needs to be rebased on master"
 
 - name: "PR: Do Not Merge"
   color: "b60205"

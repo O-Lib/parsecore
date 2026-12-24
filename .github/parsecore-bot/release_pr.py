@@ -58,7 +58,7 @@ def changelog_section(version: str, date: str, titles: list[str]) -> str:
         if heading is None:
             continue
         scope = match.group("scope")
-        subject = match.group("subject").strip()
+        subject = match.group("subject").strip().replace("@", "")
         prefix = f"**{scope}:** " if scope else ""
         groups.setdefault(heading, []).append(f"- {prefix}{subject}")
 

@@ -97,7 +97,7 @@ def _run_ci() -> int:
     is_first_time = association in FIRST_TIME
     reviewers = [r.login for r in pull.get_review_requests()[0]]
     server = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
-    contributing_url = f"{server}/{os.environ['GITHUB_REPOSITORY']}/blob/main/CONTRIBUTING.md"
+    contributing_url = f"{server}/{os.environ['GITHUB_REPOSITORY']}/blob/master/CONTRIBUTING.md"
     body = render_welcome(author, is_first_time, reviewers, MAINTAINERS, contributing_url)
 
     mine = next(
@@ -123,7 +123,7 @@ def _self_test() -> int:
             ok = False
         print(f"  [{'ok' if got == expected else 'FAIL'}] {label}: {got!r}")
 
-    url = "https://github.com/O-Lib/parsecore/blob/main/CONTRIBUTING.md"
+    url = "https://github.com/O-Lib/parsecore/blob/master/CONTRIBUTING.md"
     first = render_welcome("octocat", True, [], MAINTAINERS, url)
     check("first-timer is welcomed", "first contribution" in first, True)
     check("names maintainers when none requested", "@Error44s" in first, True)

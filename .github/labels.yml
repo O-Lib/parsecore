@@ -48,6 +48,14 @@
   color: "7057ff"
   description: "Relates to performance point calculation"
 
+- name: "Scope: Rulesets"
+  color: "5319e7"
+  description: "Relates to rulesets outside mods and difficulty"
+
+- name: "Scope: Scoring"
+  color: "006b75"
+  description: "Relates to scoring"
+
 - name: "Scope: CI"
   color: "0e8a16"
   description: "Relates to CI/CD pipelines or GitHub Actions"

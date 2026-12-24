@@ -2,14 +2,14 @@ name: Coverage
 
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - 'parsecore/**'
       - 'tests/**'
       - 'beatmaps/**'
       - '.github/workflows/coverage.yml'
   pull_request:
-    branches: [main]
+    branches: [master]
     paths:
       - 'parsecore/**'
       - 'tests/**'

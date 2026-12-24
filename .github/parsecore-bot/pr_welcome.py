@@ -97,7 +97,7 @@ def _run_ci() -> int:
     is_first_time = association in FIRST_TIME
     reviewers = [r.login for r in pull.get_review_requests()[0]]
     server = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
-    contributing_url = f"{server}/{os.environ['GITHUB_REPOSITORY']}/blob/main/CONTRIBUTING.md"
+    contributing_url = f"{server}/{os.environ['GITHUB_REPOSITORY']}/blob/master/CONTRIBUTING.md"
     body = render_welcome(author, is_first_time, reviewers, MAINTAINERS, contributing_url)
 
     mine = next(

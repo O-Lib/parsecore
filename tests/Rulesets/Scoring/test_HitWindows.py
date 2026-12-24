@@ -49,8 +49,8 @@ def test_result_for_offset():
     """A timing offset resolves to the judgement whose window contains it."""
     windows = DefaultHitWindows()
     windows.SetDifficulty(5)
-    assert windows.ResultFor(0) == HitResult.Great
-    assert windows.ResultFor(60) == HitResult.Ok
+    assert windows.ResultFor(0) == HitResult.Perfect
+    assert windows.ResultFor(60) == HitResult.Good
     assert windows.ResultFor(1000) == HitResult.None_
 
 
@@ -58,8 +58,8 @@ def test_disallowed_results_are_skipped():
     """The default windows never award a perfect or good judgement."""
     windows = DefaultHitWindows()
     windows.SetDifficulty(5)
-    assert windows.WindowFor(HitResult.Perfect) == 0.0
-    assert windows.WindowFor(HitResult.Good) == 0.0
+    assert windows.WindowFor(HitResult.LargeTickHit) == 0.0
+    assert windows.WindowFor(HitResult.SliderTailHit) == 0.0
 
 
 def test_hit_result_predicates():

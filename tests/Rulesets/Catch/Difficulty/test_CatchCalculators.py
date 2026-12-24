@@ -39,21 +39,22 @@ from parsecore.Rulesets.Catch.Difficulty.CatchDifficultyCalculator import (
 from parsecore.Rulesets.Catch.Difficulty.CatchPerformanceCalculator import (
     CatchPerformanceCalculator,
 )
+from parsecore.Rulesets.Catch.Mods.CatchModDoubleTime import CatchModDoubleTime
 from parsecore.Rulesets.Catch.Mods.CatchModEasy import CatchModEasy
+from parsecore.Rulesets.Catch.Mods.CatchModHalfTime import CatchModHalfTime
 from parsecore.Rulesets.Catch.Mods.CatchModHardRock import CatchModHardRock
 from parsecore.Rulesets.Catch.Objects.Banana import Banana
 from parsecore.Rulesets.Catch.Objects.Droplet import Droplet, TinyDroplet
 from parsecore.Rulesets.Catch.Objects.Fruit import Fruit
-from parsecore.Rulesets.Mods.ModDoubleTime import ModDoubleTime
-from parsecore.Rulesets.Mods.ModHalfTime import ModHalfTime
+from parsecore.Rulesets.Mods.Mod import Mod
 from parsecore.Rulesets.Scoring.HitResult import HitResult
 from parsecore.Scoring.ScoreInfo import ScoreInfo
 from tests.conftest import BEATMAPS_DIR
 from tests.Rulesets.Catch.conftest import convert, fruits_at
 
-MODS = {
-    "DT": ModDoubleTime,
-    "HT": ModHalfTime,
+MODS: dict[str, type[Mod]] = {
+    "DT": CatchModDoubleTime,
+    "HT": CatchModHalfTime,
     "EZ": CatchModEasy,
     "HR": CatchModHardRock,
 }
@@ -134,7 +135,7 @@ GOLDEN = [
 ]
 
 
-def _play(path, acronyms):
+def _play(path, acronyms: list[str]):
     """Return the object counts, difficulty and pp of a perfect play.
 
     Args:
@@ -143,11 +144,12 @@ def _play(path, acronyms):
     """
     mods = [MODS[a]() for a in acronyms]
     decoded = LegacyBeatmapDecoder.FromPath(str(path))
-    playable = WorkingBeatmap(decoded).GetPlayableBeatmap(
+    playable = WorkingBeatmap(decoded)
+    playable_beatmap = playable.GetPlayableBeatmap(
         CatchBeatmapConverter, CatchBeatmapProcessor, mods
     )
 
-    palpable = list(GetPalpableObjects(playable.HitObjects))
+    palpable = GetPalpableObjects(playable_beatmap.HitObjects)
     fruits = sum(1 for h in palpable if isinstance(h, Fruit))
     droplets = sum(
         1
@@ -162,7 +164,7 @@ def _play(path, acronyms):
 
     score = ScoreInfo(
         Mods=mods,
-        BeatmapDifficulty=decoded.Difficulty,
+        BeatmapInfo=decoded.BeatmapInfo,
         MaxCombo=attributes.MaxCombo,
         Accuracy=1.0,
         Statistics={
@@ -200,7 +202,8 @@ def test_a_beatmap_matches_osu(
 
 def test_an_empty_beatmap_rates_at_zero():
     """A beatmap with nothing to catch is worth no stars."""
-    attributes = CatchDifficultyCalculator(convert("")).Calculate([])
+    working_beatmap, _ = convert("")
+    attributes = CatchDifficultyCalculator(working_beatmap).Calculate([])
 
     assert attributes.StarRating == 0.0
     assert attributes.MaxCombo == 0
@@ -208,9 +211,9 @@ def test_an_empty_beatmap_rates_at_zero():
 
 def test_bananas_and_tiny_droplets_do_not_count_towards_the_combo():
     """Only fruit and full droplets are worth combo."""
-    beatmap = convert(fruits_at(100.0, 200.0) + "256,192,3000,12,0,5000\n")
+    working_beatmap, _ = convert(fruits_at(100.0, 200.0) + "256,192,3000,12,0,5000\n")
 
-    attributes = CatchDifficultyCalculator(beatmap).Calculate([])
+    attributes = CatchDifficultyCalculator(working_beatmap).Calculate([])
 
     assert attributes.MaxCombo == 2
 
@@ -218,11 +221,10 @@ def test_bananas_and_tiny_droplets_do_not_count_towards_the_combo():
 def test_a_faster_beatmap_is_harder():
     """The same fruit at double speed leave less time to reach them."""
     objects = fruits_at(50.0, 250.0, 50.0, 250.0, gap=300.0)
+    working_beatmap, _ = convert(objects)
 
-    plain = CatchDifficultyCalculator(convert(objects)).Calculate([])
-    fast = CatchDifficultyCalculator(
-        convert(objects, mods=[ModDoubleTime()])
-    ).Calculate([ModDoubleTime()])
+    plain = CatchDifficultyCalculator(working_beatmap).Calculate([])
+    fast = CatchDifficultyCalculator(working_beatmap).Calculate([CatchModDoubleTime()])
 
     assert fast.StarRating > plain.StarRating
 
@@ -244,12 +246,12 @@ def test_easy_makes_a_catch_beatmap_harder_to_rate_not_easier():
 
 def test_missing_everything_is_worth_nothing():
     """A score that caught nothing earns no performance points."""
-    beatmap = convert(fruits_at(*[i * 30.0 for i in range(10)]))
-    attributes = CatchDifficultyCalculator(beatmap).Calculate([])
+    working_beatmap, playable_beatmap = convert(fruits_at(*[i * 30.0 for i in range(10)]))
+    attributes = CatchDifficultyCalculator(working_beatmap).Calculate([])
 
     score = ScoreInfo(
         Mods=[],
-        BeatmapDifficulty=beatmap.Difficulty,
+        BeatmapInfo=playable_beatmap.BeatmapInfo,
         MaxCombo=0,
         Accuracy=0.0,
         Statistics={HitResult.Miss: 10},

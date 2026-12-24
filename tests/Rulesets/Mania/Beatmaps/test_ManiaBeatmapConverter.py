@@ -21,9 +21,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
+from typing import cast
 
 import pytest
 
+from parsecore.Beatmaps.Beatmap import Beatmap
+from parsecore.Rulesets.Mania.Beatmaps.ManiaBeatmap import ManiaBeatmap
 from parsecore.Rulesets.Mania.Beatmaps.ManiaBeatmapConverter import (
     ManiaBeatmapConverter,
 )
@@ -34,6 +37,7 @@ from parsecore.Rulesets.Mania.Mods.ManiaKeyMod import (
 )
 from parsecore.Rulesets.Mania.Mods.ManiaModDualStages import ManiaModDualStages
 from parsecore.Rulesets.Mania.Objects.HoldNote import HoldNote
+from parsecore.Rulesets.Mania.Objects.ManiaHitObject import ManiaHitObject
 from parsecore.Rulesets.Mania.Objects.Note import Note
 from parsecore.Rulesets.Scoring.Legacy.LegacyBeatmapConversionDifficultyInfo import (
     LegacyBeatmapConversionDifficultyInfo,
@@ -76,7 +80,7 @@ def _columns(difficulty_kwargs) -> int:
     return ManiaBeatmapConverter(_EmptyBeatmap(), info).TotalColumns
 
 
-class _EmptyBeatmap:
+class _EmptyBeatmap(Beatmap):
     """A beatmap with nothing in it, for testing the column count alone."""
 
     HitObjects: list = []
@@ -85,8 +89,8 @@ class _EmptyBeatmap:
 def test_a_mania_beatmap_takes_its_columns_from_its_circle_size():
     """A beatmap written for mania says how many columns it has."""
     for keys in (4, 5, 7):
-        beatmap = convert(decode_mania(notes_in(0, keys=keys), keys=keys))
-        assert beatmap.TotalColumns == keys
+        (_, beatmap) = convert(decode_mania(notes_in(0, keys=keys), keys=keys))
+        assert cast(ManiaBeatmap, beatmap).TotalColumns == keys
 
 
 def test_a_beatmap_of_mostly_circles_becomes_seven_keys():
@@ -145,8 +149,11 @@ def test_a_converted_beatmap_always_comes_out_the_same():
     """The columns are drawn at random from a seed the beatmap itself sets."""
     decoded = decode_osu(circles(40))
 
-    first = [h.Column for h in convert(decoded).HitObjects]
-    second = [h.Column for h in convert(decoded).HitObjects]
+    (_, first_beatmap) = convert(decoded)
+    (_, second_beatmap) = convert(decoded)
+
+    first = [h.Column for h in first_beatmap.HitObjects if isinstance(h, ManiaHitObject)]
+    second = [h.Column for h in second_beatmap.HitObjects if isinstance(h, ManiaHitObject)]
 
     assert first == second
 
@@ -160,8 +167,11 @@ def test_the_seed_comes_from_the_beatmap_s_own_settings():
     """
     objects = circles(40, positions=WANDERING)
 
-    lenient = [h.Column for h in convert(decode_osu(objects, od=3.0)).HitObjects]
-    strict = [h.Column for h in convert(decode_osu(objects, od=9.0)).HitObjects]
+    (_, lenient_beatmap) = convert(decode_osu(objects, od=3.0))
+    (_, strict_beatmap) = convert(decode_osu(objects, od=9.0))
+
+    lenient = [h.Column for h in lenient_beatmap.HitObjects if isinstance(h, ManiaHitObject)]
+    strict = [h.Column for h in strict_beatmap.HitObjects if isinstance(h, ManiaHitObject)]
 
     assert lenient != strict
 
@@ -174,8 +184,11 @@ def test_a_run_of_circles_on_one_spot_is_mirrored_rather_than_drawn():
     """
     objects = circles(40)
 
-    lenient = [h.Column for h in convert(decode_osu(objects, od=3.0)).HitObjects]
-    strict = [h.Column for h in convert(decode_osu(objects, od=9.0)).HitObjects]
+    (_, lenient_beatmap) = convert(decode_osu(objects, od=3.0))
+    (_, strict_beatmap) = convert(decode_osu(objects, od=9.0))
+
+    lenient = [h.Column for h in lenient_beatmap.HitObjects if isinstance(h, ManiaHitObject)]
+    strict = [h.Column for h in strict_beatmap.HitObjects if isinstance(h, ManiaHitObject)]
 
     assert lenient == strict
 
@@ -184,21 +197,27 @@ def test_a_key_mod_sets_the_column_count_of_a_convert():
     """A key mod overrides what the beatmap would have been given."""
     decoded = decode_osu(circles(30))
 
-    assert convert(decoded, [ManiaModKey4()]).TotalColumns == 4
-    assert convert(decoded, [ManiaModKey7()]).TotalColumns == 7
-    assert convert(decoded, [ManiaModKey9()]).TotalColumns == 9
+    (_, first_beatmap) = convert(decoded, [ManiaModKey4()])
+    (_, second_beatmap) = convert(decoded, [ManiaModKey7()])
+    (_, third_beatmap) = convert(decoded, [ManiaModKey9()])
+
+    assert cast(ManiaBeatmap, first_beatmap).TotalColumns == 4
+    assert cast(ManiaBeatmap, second_beatmap).TotalColumns == 7
+    assert cast(ManiaBeatmap, third_beatmap).TotalColumns == 9
 
 
 def test_a_key_mod_leaves_a_mania_beatmap_alone():
     """The columns of a mania beatmap are part of the beatmap, not a setting."""
     decoded = decode_mania(notes_in(0, 1, 2, 3, keys=4), keys=4)
+    (_, beatmap) = convert(decoded, [ManiaModKey7()])
 
-    assert convert(decoded, [ManiaModKey7()]).TotalColumns == 4
+    assert cast(ManiaBeatmap, beatmap).TotalColumns == 4
 
 
 def test_dual_stages_doubles_a_convert():
     """The dual stages mod lays a converted beatmap across two stages."""
-    beatmap = convert(decode_osu(circles(30)), [ManiaModDualStages()])
+    (_, beatmap) = convert(decode_osu(circles(30)), [ManiaModDualStages()])
+    beatmap = cast(ManiaBeatmap, beatmap)
 
     assert len(beatmap.Stages) == 2
     assert beatmap.TotalColumns == beatmap.Stages[0].Columns * 2
@@ -206,23 +225,24 @@ def test_dual_stages_doubles_a_convert():
 
 def test_dual_stages_leaves_a_mania_beatmap_alone():
     """A beatmap written for mania keeps the stage it was made for."""
-    beatmap = convert(
+    (_, beatmap) = convert(
         decode_mania(notes_in(0, 1, keys=4), keys=4), [ManiaModDualStages()]
     )
 
-    assert len(beatmap.Stages) == 1
+    assert len(cast(ManiaBeatmap, beatmap).Stages) == 1
 
 
 def test_every_note_lands_on_the_stage():
     """No generated note may fall outside the columns that exist."""
     for keys in (4, 5, 6, 7, 8, 9):
-        beatmap = convert(
+        (_, beatmap) = convert(
             decode_osu(circles(60, gap=140.0, positions=WANDERING)),
             [_key_mod(keys)],
         )
+        beatmap = cast(ManiaBeatmap, beatmap)
 
         assert beatmap.TotalColumns == keys
-        assert all(0 <= h.Column < keys for h in beatmap.HitObjects)
+        assert all(0 <= h.Column < keys for h in beatmap.HitObjects if isinstance(h, ManiaHitObject))
 
 
 def _key_mod(keys: int):
@@ -238,8 +258,8 @@ def _key_mod(keys: int):
 
 def test_a_spinner_becomes_a_hold_when_it_is_long_enough():
     """A spinner of at least a tenth of a second is held rather than tapped."""
-    long_spinner = convert(decode_osu("256,192,1000,12,0,2000\n"))
-    short_spinner = convert(decode_osu("256,192,1000,12,0,1050\n"))
+    (_, long_spinner) = convert(decode_osu("256,192,1000,12,0,2000\n"))
+    (_, short_spinner) = convert(decode_osu("256,192,1000,12,0,1050\n"))
 
     assert isinstance(long_spinner.HitObjects[0], HoldNote)
     assert isinstance(short_spinner.HitObjects[0], Note)
@@ -248,7 +268,7 @@ def test_a_spinner_becomes_a_hold_when_it_is_long_enough():
 
 def test_a_slider_becomes_more_than_one_object():
     """A slider long enough to hold turns into notes across the stage."""
-    beatmap = convert(decode_osu("100,192,1000,2,0,L|300:192,1,200\n"))
+    (_, beatmap) = convert(decode_osu("100,192,1000,2,0,L|300:192,1,200\n"))
 
     assert beatmap.HitObjects
 
@@ -261,7 +281,7 @@ def test_an_osu_beatmap_is_playable_by_mania():
 @pytest.mark.parametrize("keys", [4, 7])
 def test_a_hold_written_for_mania_survives_a_round_trip(keys):
     """A mania hold keeps its column, start and end through conversion."""
-    beatmap = convert(
+    (_, beatmap) = convert(
         decode_mania(hold(1, 1000, 2000, keys=keys), keys=keys), []
     )
     held = beatmap.HitObjects[0]

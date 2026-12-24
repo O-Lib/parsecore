@@ -36,8 +36,8 @@ def _objects(objects: str, cs: float = 4.0) -> list:
         objects: The ``[HitObjects]`` lines to rate.
         cs: The circle size, which decides how wide the plate is.
     """
-    beatmap = convert(objects, cs)
-    return CatchDifficultyCalculator(beatmap).CreateDifficultyHitObjects(beatmap, 1.0)
+    working_beatmap, playable_beatmap = convert(objects, cs)
+    return CatchDifficultyCalculator(working_beatmap).CreateDifficultyHitObjects(playable_beatmap, [])
 
 
 def _difficulties(objects: str, cs: float = 4.0) -> list[float]:

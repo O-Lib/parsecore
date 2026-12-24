@@ -24,11 +24,10 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from abc import ABC
 
 
-@runtime_checkable
-class IHasDuration(Protocol):
+class IHasDuration(ABC):
     """An object that lasts for some duration."""
 
     EndTime: float

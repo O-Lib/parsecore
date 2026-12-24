@@ -24,11 +24,10 @@ SOFTWARE.
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from abc import ABC
 
 
-@runtime_checkable
-class IHasColumn(Protocol):
+class IHasColumn(ABC):
     """An object occupying a mania column."""
 
-    column: int
+    Column: int

@@ -155,7 +155,7 @@ A comment restating the line below it does not.
 ### Pull requests
 
 1. Open an issue first for anything non-trivial.
-2. Branch from `main`.
+2. Branch from `master`.
 3. Add or update tests.
 4. Make sure `pytest` and `ruff check` are clean.
 5. Say in the description how you checked that no value moved.

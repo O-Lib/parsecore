@@ -123,7 +123,7 @@ def _self_test() -> int:
             ok = False
         print(f"  [{'ok' if got == expected else 'FAIL'}] {label}: {got!r}")
 
-    url = "https://github.com/O-Lib/parsecore/blob/main/CONTRIBUTING.md"
+    url = "https://github.com/O-Lib/parsecore/blob/master/CONTRIBUTING.md"
     first = render_welcome("octocat", True, [], MAINTAINERS, url)
     check("first-timer is welcomed", "first contribution" in first, True)
     check("names maintainers when none requested", "@Error44s" in first, True)

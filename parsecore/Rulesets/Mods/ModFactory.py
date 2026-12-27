@@ -54,6 +54,7 @@ from parsecore.Rulesets.Mania.Mods.ManiaModDaycore import ManiaModDaycore
 from parsecore.Rulesets.Mania.Mods.ManiaModDoubleTime import ManiaModDoubleTime
 from parsecore.Rulesets.Mania.Mods.ManiaModDualStages import ManiaModDualStages
 from parsecore.Rulesets.Mania.Mods.ManiaModEasy import ManiaModEasy
+from parsecore.Rulesets.Mania.Mods.ManiaModFadeIn import ManiaModFadeIn
 from parsecore.Rulesets.Mania.Mods.ManiaModHalfTime import ManiaModHalfTime
 from parsecore.Rulesets.Mania.Mods.ManiaModHardRock import ManiaModHardRock
 from parsecore.Rulesets.Mania.Mods.ManiaModMirror import ManiaModMirror
@@ -179,6 +180,7 @@ _CATCH_MODS: dict[str, type[Mod]] = {
 
 _MANIA_MODS: dict[str, type[Mod]] = {
     "EZ": ManiaModEasy,
+    "FI": ManiaModFadeIn,
     "NF": ManiaModNoFail,
     "HT": ManiaModHalfTime,
     "DC": ManiaModDaycore,

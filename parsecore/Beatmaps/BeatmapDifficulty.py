@@ -109,7 +109,7 @@ class BeatmapDifficulty(IBeatmapDifficultyInfo):
             return (difficulty - 5.0) / 5.0
         min_val, mid_val, max_val = mid, args[0], args[1]
         if difficulty > 5.0:
-            return mid_val + (max_val - mid_val) * (difficulty - 5.0) / 5.0
+            return mid_val + (max_val - mid_val) * ((difficulty - 5.0) / 5.0)
         if difficulty < 5.0:
-            return mid_val + (mid_val - min_val) * (difficulty - 5.0) / 5.0
+            return mid_val + (mid_val - min_val) * ((difficulty - 5.0) / 5.0)
         return mid_val

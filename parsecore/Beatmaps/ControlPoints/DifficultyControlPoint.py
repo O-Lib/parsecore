@@ -37,9 +37,10 @@ class DifficultyControlPoint(ControlPoint):
     SliderVelocity: float = 1.0
     GenerateTicks: bool = True
 
-    def __post_init__(self) -> None:
-        """Clamp the slider velocity to the range osu! accepts."""
-        self.SliderVelocity = Clamp(self.SliderVelocity, 0.1, 10.0)
+    def __setattr__(self, name: str, value: object) -> None:
+        if name == "SliderVelocity":
+            value = Clamp(value, 0.1, 10.0)
+        object.__setattr__(self, name, value)
 
     def IsRedundant(self, existing: ControlPoint | None) -> bool:
         """Return whether this point matches ``existing``.

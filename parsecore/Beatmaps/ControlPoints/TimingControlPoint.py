@@ -25,6 +25,7 @@ SOFTWARE.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 from parsecore.Beatmaps.ControlPoints.ControlPoint import ControlPoint
 from parsecore.Beatmaps.Timing.TimeSignature import SIMPLE_QUADRUPLE
@@ -42,9 +43,10 @@ class TimingControlPoint(ControlPoint):
     TimeSignature: TimeSignatureType = field(default_factory=lambda: SIMPLE_QUADRUPLE)
     OmitFirstBarLine: bool = False
 
-    def __post_init__(self) -> None:
-        """Clamp the beat length to the range osu! accepts."""
-        self.BeatLength = Clamp(self.BeatLength, 6.0, 60000.0)
+    def __setattr__(self, name: str, value: object) -> None:
+        if name == "BeatLength":
+            value = Clamp(value, 6.0, 60000.0)
+        object.__setattr__(self, name, value)
 
     @property
     def BPM(self) -> float:

@@ -37,9 +37,10 @@ class EffectControlPoint(ControlPoint):
     KiaiMode: bool = False
     ScrollSpeed: float = 1.0
 
-    def __post_init__(self) -> None:
-        """Clamp the scroll speed to the range osu! accepts."""
-        self.ScrollSpeed = Clamp(self.ScrollSpeed, 0.01, 10.0)
+    def __setattr__(self, name: str, value: object) -> None:
+        if name == "ScrollSpeed":
+            value = Clamp(value, 0.01, 10.0)
+        object.__setattr__(self, name, value)
 
     def IsRedundant(self, existing: ControlPoint | None) -> bool:
         """Return whether this point matches ``existing``.

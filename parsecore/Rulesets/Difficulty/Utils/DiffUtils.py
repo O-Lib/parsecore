@@ -239,7 +239,7 @@ def BellCurve(
         width: How wide the curve is.
         multiplier: The curve's peak value.
     """
-    return multiplier * math.exp(math.e * -(math.pow(x - mean, 2) / math.pow(width, 2)))
+    return multiplier * math.exp(math.e * -(Pow(x - mean, 2) / Pow(width, 2)))
 
 
 def SmoothstepBellCurve(

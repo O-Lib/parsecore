@@ -24,6 +24,8 @@ SOFTWARE.
 
 from __future__ import annotations
 
+import math
+
 from parsecore.Beatmaps.Beatmap import Beatmap
 from parsecore.Beatmaps.BeatmapConverter import BeatmapConverter
 from parsecore.Beatmaps.BeatmapDifficulty import BeatmapDifficulty
@@ -64,7 +66,7 @@ OSU_RULESET_ID = 0
 MANIA_RULESET_ID = 3
 
 # How close two scroll speeds must be before osu! treats them as unchanged.
-SCROLL_SPEED_PRECISION = 0.01
+SCROLL_SPEED_PRECISION = math.nextafter(0.0, 0.01)
 
 # What osu! accepts as zero for a double.
 ALMOST_ZERO = 1e-7
@@ -201,7 +203,7 @@ class TaikoBeatmapConverter(BeatmapConverter):
 
                     i = (i + 1) % len(all_samples)
 
-                    if AlmostEquals(0, tick_spacing):
+                    if AlmostEquals(0, tick_spacing, ALMOST_ZERO):
                         break
 
                     j += tick_spacing
